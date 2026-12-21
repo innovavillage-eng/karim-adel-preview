@@ -154,7 +154,7 @@ function render(L){
  const ic=['<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>','<path d="M4 5h16v11H8l-4 4z"/>'];
  $('#cn').innerHTML=[[80,'+',d.k1],[15,'',d.k2],[5,'',d.k3]].map(([n,s,t],i)=>`<div data-rv="${i}"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">${ic[i]}</svg><b data-n="${n}" data-s="${s}">${n}${s}</b><span>${esc(t)}</span></div>`).join('');
  const rk=D.about[L].rankings;
- $('#who').innerHTML=rk.map((r,i)=>`<button type="button" aria-pressed="${i===rq}" aria-label="${esc(r.title)}">${esc(r.title.replace(/[^A-Za-zÄÖÜ&]/g,' ').split(' ').filter(Boolean).map(w=>w[0]).join('').slice(0,3))}</button>`).join('');
+ $('#who').innerHTML=rk.map((r,i)=>`<button type="button" aria-pressed="${i===rq}" aria-label="${esc(r.title)}">${String(i+1).padStart(2,'0')}</button>`).join('');
  $$('#who button').forEach((b,i)=>b.addEventListener('click',()=>{rq=i;showQ()}));showQ();
  const PS=['karim-adel-kamel','dr-christian-ule','hatem-darweesh','bishoy-safwat'];
  $('#at').innerHTML=PS.map((s,i)=>{const p=D.profiles[L][s]||D.profiles.en[s];const ad=(p.cv.admission||p.cv.zulassung||[])[0]||'';return`<a href="attorney.html#${s}" data-rv="${i}"><span class="fr"><img src="img/att/${s}.webp" alt=""></span><h3>${esc(p.name)}</h3><small>${esc(p.role)}</small><p>${esc(ad)}</p></a>`}).join('');
