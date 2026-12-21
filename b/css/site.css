@@ -100,3 +100,7 @@ body.leaving .curtain{opacity:1;visibility:visible;transition-delay:0s;transitio
 .field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--navy);outline-offset:0}
 .err{color:#a3261d;font-size:13px;min-height:1em}
 .note{font-size:14px;color:var(--mute)}
+
+/* failsafe: never leave the cover on screen if a script fails */
+body:not(.leaving) .curtain{animation:kaHide 0s 3.5s forwards}
+@keyframes kaHide{to{opacity:0;visibility:hidden}}

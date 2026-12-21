@@ -31,6 +31,8 @@ a{color:inherit}
 <style>
 #pre{position:fixed;inset:0;z-index:100;background:var(--navy);display:grid;place-items:center;transition:transform .9s cubic-bezier(.77,0,.18,1)}
 #pre.out{transform:translateY(-100%)}
+#pre{animation:kaHide 0s 4s forwards}
+@keyframes kaHide{to{opacity:0;visibility:hidden}}
 #pre div{text-align:center}
 #pre img{width:220px;display:block;margin:0 auto 22px;clip-path:inset(0 100% 0 0);animation:wipe 1s .2s forwards cubic-bezier(.65,0,.35,1)}
 #pre span{font:300 15px Montserrat,sans-serif;color:var(--ice)}
@@ -350,15 +352,15 @@ let words_on=0;
 function paintWords(){const k=$$('.words .k');k.forEach((s,i)=>s.classList.toggle('on',RM||i<words_on*k.length))}
 
 setText();$$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
-const mb=$('.menu-btn'),dr=$('#drawer');mb.addEventListener('click',()=>{dr.classList.add('open');mb.setAttribute('aria-expanded','true');$('.x',dr)?.focus()});dr.querySelector('.x').addEventListener('click',()=>{dr.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.focus()});
+const mb=$('.menu-btn'),dr=$('#drawer');mb.addEventListener('click',()=>{dr.classList.add('open');mb.setAttribute('aria-expanded','true');$('.x').focus()});dr.querySelector('.x').addEventListener('click',()=>{dr.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.focus()});
 
 /* walkthrough: one canvas, native sticky, eased scroll */
 const SC=[['01-facade',.5,.6],['02-lobby',.5,.4],['03-elevator',.5,.5],['04-landing',.49,.45],['05-reception',.5,.48],['06-attorneys',.5,.34],['07-partner',.5,.5],['08-managing',.5,.4],['09-boardroom',.5,.4]];
 const NS=SC.length,cv=$('#cv'),cx=cv.getContext('2d'),top_=$('#top'),stg=$('#stage');
 const IM=SC.map(()=>null);let W=0,H=0,tgt=0,tc=0,raf=0,shown=-1;
 const clamp=v=>v<0?0:v>1?1:v,ease=v=>v*v*(3-2*v);
-SC.forEach(([n],i)=>{const im=new Image();im.decoding='async';im.src=`walk/${n}.webp`;const done=()=>{if(window.createImageBitmap)createImageBitmap(im).then(b=>{IM[i]=b;kick()}).catch(()=>{IM[i]=im;kick()});else{IM[i]=im;kick()}};im.decode?im.decode().then(done).catch(()=>{im.onload=done}):im.onload=done});
-function size(){const d=Math.min(devicePixelRatio||1,2),w=stg.clientWidth,h=stg.clientHeight;if(Math.abs(w*d-W)<2&&Math.abs(h*d-H)<140)return;W=cv.width=Math.round(w*d);H=cv.height=Math.round(h*d);shown=-1;kick()}
+SC.forEach(([n],i)=>{const im=new Image();im.decoding='async';im.src=`walk/${n}.webp`;const done=()=>{if(window.createImageBitmap&&!matchMedia('(pointer:coarse)').matches)createImageBitmap(im).then(b=>{IM[i]=b;kick()}).catch(()=>{IM[i]=im;kick()});else{IM[i]=im;kick()}};im.decode?im.decode().then(done).catch(()=>{im.onload=done}):im.onload=done});
+function size(){const d=Math.min(devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?1.5:2),w=stg.clientWidth,h=stg.clientHeight;if(Math.abs(w*d-W)<2&&Math.abs(h*d-H)<140)return;W=cv.width=Math.round(w*d);H=cv.height=Math.round(h*d);shown=-1;kick()}
 function paint(i,z,a){const b=IM[i];if(!b||a<=0)return;const iw=b.width,ih=b.height,s0=Math.max(W/iw,H/ih),dw=iw*s0,dh=ih*s0,dx=(W-dw)/2,dy=(H-dh)/2,px=dx+SC[i][1]*dw,py=dy+SC[i][2]*dh;cx.globalAlpha=a;cx.setTransform(z,0,0,z,px-px*z,py-py*z);cx.drawImage(b,dx,dy,dw,dh)}
 const ZM=innerWidth<760?1.4:1.8;
 function zoom(i,t){const a=Math.max(0,i-.35),last=i===NS-1;return 1+((last?1.22:ZM)-1)*clamp((t-a)/(i+1-a))}

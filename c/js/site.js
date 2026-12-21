@@ -6,7 +6,7 @@ de:{home:"Startseite",about:"Über uns",att:"Rechtsanwälte",exp:"Expertise",mat
 const NAV0=[["about","about.html"],["att","attorneys.html"],["exp","expertise.html"],["mat","matters.html"],["news","news.html"],["car","careers.html"]];
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const NAV=NAV0;let L='en';try{L=localStorage.getItem('ka-lang')||'en'}catch(e){}
 if(L!=='de')L='en';
 const page=document.body.dataset.page||'';

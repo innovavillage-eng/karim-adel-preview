@@ -13,7 +13,8 @@
 .hs{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#0b1424;color:#fff}
 .hs .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.4s}
 .hs .sl.on{opacity:1}
-.hs .sl i{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.42) saturate(.85);transform:scale(1.12);transition:transform 7s linear}
+.hs .sl i{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.12);transition:transform 7s linear}
+.hs .sl::after{content:"";position:absolute;inset:0;background:rgba(6,16,34,.6)}
 .hs .sl.on i{transform:scale(1)}
 .hs .tx{position:relative;z-index:2;height:100%;display:grid;place-items:center;text-align:center;padding:40px 28px}
 .mark{width:min(96px,13vh);height:min(96px,13vh);border:1px solid rgba(255,255,255,.6);border-radius:50%;display:grid;place-items:center;margin:0 auto 26px;font:600 22px "Barlow Condensed",sans-serif;letter-spacing:.04em}
@@ -56,7 +57,7 @@
 .cn span{font:600 15px Barlow,sans-serif;text-transform:uppercase;color:var(--mute)}
 @media(max-width:820px){.cn{grid-template-columns:minmax(0,1fr)}}
 .rk{position:relative;color:#fff;text-align:center;overflow:hidden}
-.rk .bg{position:absolute;inset:-10% 0;background:url('img/certificates.webp') center/cover;filter:brightness(.3) grayscale(.4)}
+.rk .bg{position:absolute;inset:-10% 0;background:url('img/certificates.webp') center/cover}.rk .bg::after{content:"";position:absolute;inset:0;background:rgba(6,16,34,.74)}
 .rk .wrap{position:relative}
 .rk .lbl{color:#c8d3e3}.rk h2{color:#fff}
 .rk .who{display:flex;justify-content:center;gap:14px;margin:34px 0}
@@ -75,7 +76,7 @@
 .at p{margin:10px 0 0;font-size:16px;color:var(--mute);line-height:1.45}
 @media(max-width:900px){.at{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mx{position:relative;color:#fff;overflow:hidden}
-.mx .bg{position:absolute;inset:0;background:url('walk/09-boardroom.webp') center/cover;filter:brightness(.28)}
+.mx .bg{position:absolute;inset:0;background:url('walk/09-boardroom.webp') center/cover}.mx .bg::after{content:"";position:absolute;inset:0;background:rgba(6,16,34,.76)}
 .mx .wrap{position:relative}.mx h2{color:#fff}.mx .lbl{color:#c8d3e3}
 .mg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid rgba(255,255,255,.25)}
 .mg3 a{padding:32px 28px;border-right:1px solid rgba(255,255,255,.25);text-decoration:none;display:flex;flex-direction:column;gap:10px;min-height:250px;transition:background .4s}
