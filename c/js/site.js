@@ -65,6 +65,6 @@ document.addEventListener('click',e=>{
 addEventListener('pageshow',e=>{if(e.persisted)document.body.classList.remove('leaving')});
 
 chrome();
-fetch('data/content.json').then(r=>r.json()).then(d=>{KA.data=d;KA.subs.forEach(f=>f(L));reveal();requestAnimationFrame(()=>document.body.classList.add('ready'))}).catch(()=>{document.body.classList.add('ready')});
+fetch('data/content.json?v=3').then(r=>r.json()).then(d=>{KA.data=d;KA.subs.forEach(f=>f(L));reveal();requestAnimationFrame(()=>document.body.classList.add('ready'))}).catch(()=>{document.body.classList.add('ready')});
 setTimeout(()=>document.body.classList.add('ready'),2500);
 }

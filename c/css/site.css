@@ -119,3 +119,4 @@ body.ready .curtain img{opacity:0;transition:opacity .2s}
 /* failsafe: never leave the cover on screen if a script fails */
 body:not(.leaving) .curtain{animation:kaHide 0s 3.5s forwards}
 @keyframes kaHide{to{opacity:0;visibility:hidden}}
+@media(max-width:760px){.ctag{display:none}}
