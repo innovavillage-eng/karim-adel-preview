@@ -243,7 +243,8 @@ body.ready .w>i{transform:none}
 
 <style>
 #film{padding:120px 0}
-.fl{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:16/7;min-height:340px;display:grid;place-items:center;text-align:center}
+@media(max-width:760px){.fl{aspect-ratio:auto;min-height:420px}}
+.fl{position:relative;border-radius:4px;overflow:hidden;width:100%;min-width:0;aspect-ratio:16/7;min-height:340px;display:grid;place-items:center;text-align:center}
 .fl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.5) brightness(.45);transform:scale(1.15)}
 .fl>div{position:relative;padding:24px;max-width:640px}
 .fl h2{font-size:clamp(30px,4vw,54px);margin-bottom:16px}
