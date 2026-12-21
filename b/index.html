@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karim Adel website concept B</title>
+<meta name="claude:search" content="A classic light homepage concept for an Egyptian international business law firm: ivory background, navy serif headings, an arched picture window with slowly changing interiors, key figures, a drawn timeline from 1939, expertise, partners, matters, networks and news. English or German.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.hero{padding:130px 0 70px}
+.hg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px;align-items:center}
+.hg h1{font-size:clamp(44px,min(6.6vw,11.5vh),104px);max-width:13ch;letter-spacing:-.01em}
+.hg p.sub{font-size:19px;max-width:48ch;margin:28px 0 34px}
+.acts{display:flex;gap:14px;flex-wrap:wrap}
+.win{position:relative}
+.win .arch{aspect-ratio:4/5.1;height:min(74vh,660px);width:auto;justify-self:center}
+.win{display:grid;justify-items:center}
+.win .arch i{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:ken 30s infinite}
+.win .arch i:nth-child(1){animation-delay:0s}.win .arch i:nth-child(2){animation-delay:6s}.win .arch i:nth-child(3){animation-delay:12s}.win .arch i:nth-child(4){animation-delay:18s}.win .arch i:nth-child(5){animation-delay:24s}
+@keyframes ken{0%{opacity:0;transform:scale(1.12)}4%{opacity:1}20%{opacity:1}26%{opacity:0;transform:scale(1)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.win .arch i:first-child{opacity:1}}
+.badge{position:absolute;left:-58px;bottom:70px;width:150px;height:150px;border-radius:50%;background:var(--ivory);display:grid;place-items:center}
+.badge svg{position:absolute;inset:0;animation:spin 26s linear infinite}
+.badge b{font:italic 500 34px "Cormorant Garamond",serif;color:var(--navy)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cap{font-size:13px;color:var(--mute);margin-top:12px;text-align:center}
+@media(max-width:860px){.hg{grid-template-columns:minmax(0,1fr)}.win{max-width:480px}.win .arch{height:auto;width:100%}.badge{left:auto;right:-10px;bottom:-30px;width:120px;height:120px}}
+.figs{border-block:1px solid var(--line)}
+.figs ul{list-style:none;margin:0 auto;padding:0 28px;max-width:1240px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.figs li{padding:40px 20px;border-left:1px solid var(--line)}.figs li:first-child{border-left:0;padding-left:0}
+.figs b{display:block;font:500 clamp(46px,5vw,72px)/1 "Cormorant Garamond",serif;color:var(--navy)}
+.figs span{display:block;margin-top:10px;color:var(--mute);font-size:15px}
+@media(max-width:820px){.figs ul{grid-template-columns:repeat(2,minmax(0,1fr))}.figs li{border-left:0;border-top:1px solid var(--line);padding:26px 0}}
+.state p.q{font:italic 400 clamp(32px,4.2vw,58px)/1.25 "Cormorant Garamond",serif;color:var(--navy);max-width:26ch;margin:0 auto;text-align:center}
+.state .lbl{justify-content:center}
+.tl{position:relative;margin-top:60px}
+.tl .ln{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.tl .ln i{position:absolute;inset:0;background:var(--navy);transform-origin:top;transform:scaleY(0)}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:90px;margin-bottom:70px;position:relative}
+.ev::after{content:"";position:absolute;left:50%;top:22px;width:11px;height:11px;border-radius:50%;background:var(--ivory);border:1px solid var(--navy);transform:translateX(-50%)}
+.ev b{font:italic 400 clamp(56px,6vw,90px)/1 "Cormorant Garamond",serif;color:var(--navy);text-align:right}
+.ev p{margin:12px 0 0;max-width:42ch;font-size:18px}
+.ev:nth-child(odd) b{order:2;text-align:left}.ev:nth-child(odd) p{order:1;justify-self:end;text-align:right}
+@media(max-width:820px){.tl .ln{left:6px}.ev,.ev:nth-child(odd){grid-template-columns:minmax(0,1fr);gap:6px;padding-left:34px}.ev::after{left:6px}.ev b,.ev:nth-child(odd) b{order:0;text-align:left}.ev:nth-child(odd) p{order:0;justify-self:start;text-align:left}}
+.ex{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:70px;align-items:start}
+.ex .tabs{margin:26px 0 20px}
+.ex .rows{grid-template-columns:minmax(0,1fr)}
+.ex .arch{position:sticky;top:120px}
+.ex .arch .bg{transition:opacity .5s,transform 2.6s}
+@media(max-width:860px){.ex{grid-template-columns:minmax(0,1fr)}.ex .arch{display:none}}
+.pt{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;margin-top:40px}
+.pt::-webkit-scrollbar{display:none}
+.pt a{flex:0 0 min(270px,72vw);scroll-snap-align:start;text-decoration:none;color:var(--navy)}
+.pt .fr{display:block;position:relative;aspect-ratio:3/3.8;border-radius:999px 999px 4px 4px;overflow:hidden;background:var(--stone)}
+.pt img{position:absolute;bottom:0;left:0;width:100%;transition:transform .8s}
+.pt a:hover img{transform:scale(1.05)}
+.pt small{display:block;color:var(--mute);margin-top:16px}
+.pt b{display:block;font:500 26px/1.15 "Cormorant Garamond",serif}
+.ptnav{display:flex;gap:10px;margin-top:26px}
+.ptnav button{all:unset;cursor:pointer;width:48px;height:48px;border:1px solid var(--line);border-radius:4px;display:grid;place-items:center;color:var(--navy)}
+.ptnav button:hover{background:var(--navy);color:#fff}.ptnav button:focus-visible{outline:2px solid var(--navy)}
+.head2{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:44px}
+.ms a{display:flex;flex-direction:column;gap:12px;min-height:280px;padding:30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;position:relative;isolation:isolate;overflow:hidden;transition:color .5s}
+.ms a::before{content:"";position:absolute;inset:0;background:var(--navy);clip-path:circle(0 at 0 100%);transition:clip-path .8s cubic-bezier(.65,0,.2,1);z-index:-1}
+.ms a:hover{color:#fff}.ms a:hover::before{clip-path:circle(150% at 0 100%)}.ms a:hover h3{color:#fff}.ms a:hover small{color:#dfe7f2}
+.ms small{color:var(--mute);transition:color .5s}.ms h3{font-size:30px;line-height:1.15;transition:color .5s}
+.ms span{margin-top:auto;display:flex;gap:8px;align-items:center;font-size:14px}
+@media(max-width:820px){.ms{grid-template-columns:minmax(0,1fr)}}
+.band{background:var(--navy);color:#fff;padding:90px 0}
+.band h2,.band .lbl{color:#fff}.band .lbl::before{background:#fff}
+.mq{display:flex;overflow:hidden;margin-top:50px}
+.mq div{display:flex;gap:90px;align-items:center;padding-right:90px;flex:none;animation:mq 30s linear infinite}
+.mq img{height:56px;width:auto}
+@keyframes mq{to{transform:translateX(-100%)}}
+.nw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center;margin-top:40px;text-decoration:none}
+.nw .im{border-radius:4px;overflow:hidden;aspect-ratio:4/3}.nw img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.nw:hover img{transform:scale(1.04)}
+.nw time{color:var(--mute)}.nw h3{font-size:clamp(32px,3.4vw,46px);margin:10px 0 16px}
+.film{position:relative;border-radius:999px 999px 4px 4px;overflow:hidden;min-height:520px;display:grid;place-items:end center;text-align:center;color:#fff}
+.film>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.42) grayscale(.3)}
+.film>div{position:relative;padding:60px 24px;max-width:640px}
+.film h2{color:#fff;font-size:clamp(40px,5vw,72px);margin-bottom:14px}
+.film p{color:#e4ebf5;margin:0 0 22px}
+.tag{display:inline-block;font:500 13px Jost,sans-serif;border:1px solid #fff;border-radius:4px;padding:5px 12px}
+@media(max-width:820px){.nw{grid-template-columns:minmax(0,1fr)}.film{border-radius:200px 200px 4px 4px}}
+</style>
+</head>
+<body data-page="home">
+<div class="curtain" aria-hidden="true"><img src="img/logo-navy.webp" alt=""></div>
+<div id="hdr"></div>
+<main id="main">
+<section class="hero"><div class="wrap hg">
+<div><p class="lbl" data-t="eye">Since 1939, Cairo</p><h1 class="split" data-t="h1">International business law from the heart of Cairo.</h1><p class="sub" data-t="sub">A pioneer law office advising multinational companies and Egyptian entrepreneurs in five languages for more than 80 years.</p><div class="acts"><a class="btn solid" href="expertise.html" data-t="b1">Our expertise</a><a class="btn" href="contact.html" data-t="b2">Contact us</a></div></div>
+<div class="win"><div class="arch"><i style="background-image:url('walk/01-facade.webp')"></i><i style="background-image:url('walk/04-landing.webp')"></i><i style="background-image:url('walk/05-reception.webp')"></i><i style="background-image:url('walk/08-managing.webp')"></i><i style="background-image:url('walk/09-boardroom.webp')"></i></div>
+<div class="badge" aria-hidden="true"><svg viewBox="0 0 150 150"><defs><path id="cp" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs><text font-family="Jost,sans-serif" font-size="12.5" letter-spacing="3.2" fill="#002D61"><textPath href="#cp">KARIM ADEL · CAIRO · SINCE 1939 · </textPath></text></svg><b>1939</b></div>
+<p class="cap" data-t="img">Concept images</p></div>
+</div></section>
+<section class="figs" aria-label="Key figures"><ul>
+<li><b data-n="1939" data-raw>1939</b><span data-t="f1">Founded</span></li><li><b data-n="80" data-s="+">80+</b><span data-t="f2">Years of practice</span></li><li><b data-n="20">20</b><span data-t="f3">Practice areas and industries</span></li><li><b data-n="5">5</b><span data-t="f4">Working languages</span></li><li><b data-n="15">15</b><span data-t="f5">Attorneys in a team of more than 30</span></li>
+</ul></section>
+<section class="sec state"><div class="wrap"><p class="lbl" data-t="sl">Who we are</p><p class="q" data-rv data-t="st">We advise foreign investors and Egyptian businesses across borders.</p></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><p class="lbl" data-t="hl">Our history</p><h2 class="h2" data-rv data-t="hh">Eight decades, one office.</h2><div class="tl" id="tl"><div class="ln"><i id="ln"></i></div><div id="evs"></div></div></div></section>
+<section class="sec" style="padding-top:0" id="expertise"><div class="wrap ex"><div><p class="lbl" data-t="el">Our expertise</p><h2 class="h2" data-rv data-t="eh">20 practice areas and industries</h2><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-k="0" data-t="tab1">Practice areas</button><button role="tab" aria-selected="false" data-k="1" data-t="tab2">Industries</button></div><div class="rows" id="rows"></div></div><div class="arch"><div class="bg" id="exbg" style="background-image:url('walk/05-reception.webp')"></div></div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="head2"><div><p class="lbl" data-t="al">Attorneys</p><h2 class="h2" data-rv data-t="ah">Fully qualified and experienced attorneys</h2></div><a class="btn" href="attorneys.html" data-t="ab">Meet the team</a></div><div class="pt" id="pt"></div><div class="ptnav"><button type="button" id="pp" aria-label="Previous"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" id="pn" aria-label="Next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="head2"><div><p class="lbl" data-t="mt">Selected matters</p><h2 class="h2" data-rv data-t="mh">Matters that shaped our practice</h2></div><a class="btn" href="matters.html" data-t="mall">All matters</a></div><div class="ms" id="ms"></div></div></section>
+<section class="band"><div class="wrap"><p class="lbl" data-t="nl">Networks and recognition</p><h2 class="h2" data-rv data-t="nh">International law firm networks</h2></div><div class="mq" aria-label="GPSA, CBBL, MIDEAST Law, Legal 500, Chambers Global 2026"><div id="mq"></div><div id="mq2" aria-hidden="true"></div></div></section>
+<section class="sec"><div class="wrap"><div class="head2"><div><p class="lbl" data-t="nwl">News</p><h2 class="h2" data-rv data-t="nwh">Latest commentary</h2></div><a class="btn" href="news.html" data-t="nwb">All news</a></div><a class="nw" id="nw" href="news.html"></a></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="film"><img src="walk/08-managing.webp" alt="" aria-hidden="true"><div><h2 data-t="fh">Our story, on film</h2><p data-t="fp">A documentary on eight decades of the office.</p><span class="tag" data-t="ft">Coming soon</span></div></div></div></section>
+</main>
+<div id="ftr"></div>
+<div class="ctag" id="ctag"></div>
+<div id="cur" aria-hidden="true"></div>
+<script src="js/site.js"></script>
+<script>
+{
+const {$,$$,esc,arrow,RM}=KA;
+const T={
+en:{mt:"Selected matters",mh:"Matters that shaped our practice",mall:"All matters",nwl:"News",nwh:"Latest commentary",nwb:"All news",pt:"Partners",img:"Concept images",nav1:"About us",nav2:"Attorneys",nav3:"Expertise",nav4:"News",nav5:"Contact us",nav6:"Matters",nav7:"Careers",home:"Home",cta:"Contact us",eye:"Since 1939, Cairo",h1:"International business law from the heart of Cairo.",sub:"A pioneer law office advising multinational companies and Egyptian entrepreneurs in five languages for more than 80 years.",b1:"Our expertise",b2:"Contact us",vnote:"Concept images generated for this prototype. The final walkthrough will be a 3D render of the office.",cue:"Scroll to enter",scene:"Scene",of:"of",rooms:[["Abdel Khalek Sarwat St.","Downtown Cairo, near the Old Opera Square."],["The building","A historic downtown address."],["The elevator","Up to the second floor."],["Second floor","Welcome to Karim Adel."],["Reception","Where every mandate begins."],["Our attorneys","15 attorneys in a team of more than 30."],["Partners","Egyptian and German law under one roof."],["Managing partner","Leading the office since 2000."],["The boardroom","Sixteen seats for the decisions that matter."]],f1:"Founded",f2:"Years of practice",f3:"Practice areas and industries",f4:"Working languages",f5:"Attorneys in a team of more than 30",sl:"Who we are",st:"We advise foreign investors and Egyptian businesses across borders, working alongside international firms to reach the right outcome for every client.",hl:"Our history",hh:"Eight decades, one office.",el:"Our expertise",eh:"20 practice areas and industries",ep:"Our lawyers are renowned for their experience in international and domestic legal matters, in particular dispute resolution, and advise clients across a wide range of industries and sectors.",tab1:"Practice areas",tab2:"Industries",al:"Attorneys",ah:"Fully qualified and experienced attorneys",ap:"More than 30 members, including 15 attorneys, many of whom continue their postgraduate studies in Egypt and abroad.",ab:"Meet the team",nl:"Networks and recognition",nh:"International law firm networks",n1:"German Professional Services Alliance of independent law, audit and consulting firms serving internationally active companies.",n2:"Cross Border Business Lawyers, a worldwide network of 60 independent law firms on five continents, headquartered in Baden-Baden.",n3:"A one-stop shop of veteran international and Middle Eastern lawyers across the MENA region.",fh:"Our story, on film",fp:"A documentary on eight decades of the office, from its founding in 1939 to the firm of today.",ft:"Coming soon",cl:"Contact us",ch:"Talk to our attorneys.",cp:"We are located in the heart of Cairo, on one of the most famous streets downtown, near the Old Opera Square.",c1:"Address",ca:"41 Abdel Khalek Sarwat St., Cairo, Egypt",c2:"Telephone",c3:"Email",copy:"© 2026 Karim Adel Law Office. All rights reserved.",tag:"Concept prototype by innova village",since:"Since",
+hist:[["1939","Dr. Saba Habashi, a former judge with a doctorate from the Sorbonne, founds the office as a pioneer in international business law."],["1947","He becomes the first Egyptian, and the first from the Middle East, to pass the New York Bar Exam."],["1961","His partner Adel Kamel takes over the management and steers the office through the socialist era."],["1974","The first investment incentive law reopens Egypt to foreign direct investment, and the office endures."],["2000","Karim Adel Kamel, trained in Cairo, Paris, Washington DC and New York, takes the lead and modernizes the practice."],["2015","Dr. Christian Ule, a German attorney admitted in Frankfurt and before the DIFC Courts, joins the office."]],
+pa:["Arbitration, Litigation & Mediation","Commercial Law","Construction Contracts & Tenders","Contracts","Corporate and M&A","Employment and Labour","Foreign Direct Investment","Inheritance","International Private and Public Law","Real Estate"],
+ind:["Banking, Insurance and Financial Markets","Construction, Real Estate, Infrastructure","Energy, Oil & Gas","Management Consulting","Pharmaceuticals","Private Clients","Technology and Telecommunication","Tourism and Hospitality","Trading and Manufacturing","Transportation and Logistics"],
+pl:[["Karim Adel Kamel","Managing Partner"],["Dr. Christian Ule","Senior Partner"],["Hatem Darweesh","Senior Partner"],["Bishoy Safwat","Partner"],["Hoda Abdel Saleh","Partner"]]},
+de:{mt:"Ausgewählte Referenzen",mh:"Mandate, die unsere Praxis geprägt haben",mall:"Alle Referenzen",nwl:"News",nwh:"Aktuelle Kommentare",nwb:"Alle News",pt:"Partner",img:"Konzeptbilder",nav1:"Über uns",nav2:"Rechtsanwälte",nav3:"Expertise",nav4:"News",nav5:"Kontakt",nav6:"Referenzen",nav7:"Karriere",home:"Startseite",cta:"Kontakt",eye:"Seit 1939, Kairo",h1:"Internationales Wirtschaftsrecht aus dem Herzen von Kairo.",sub:"Eine Pionierkanzlei, die seit über 80 Jahren multinationale Unternehmen und ägyptische Unternehmer in fünf Sprachen berät.",b1:"Unsere Expertise",b2:"Kontaktieren Sie uns",vnote:"Für diesen Prototyp generierte Konzeptbilder. Der finale Rundgang wird ein 3D-Rendering der Kanzlei.",cue:"Scrollen Sie, um einzutreten",scene:"Szene",of:"von",rooms:[["Abdel Khalek Sarwat St.","Kairoer Innenstadt, nahe dem Alten Opernplatz."],["Das Gebäude","Eine historische Adresse in der Innenstadt."],["Der Aufzug","Hinauf in den zweiten Stock."],["Zweiter Stock","Willkommen bei Karim Adel."],["Empfang","Wo jedes Mandat beginnt."],["Unsere Anwälte","15 Anwälte in einem Team von über 30."],["Partner","Ägyptisches und deutsches Recht unter einem Dach."],["Geschäftsführender Partner","Leitet die Kanzlei seit 2000."],["Konferenzraum","Sechzehn Plätze für Entscheidungen, die zählen."]],f1:"Gegründet",f2:"Jahre Erfahrung",f3:"Rechtsgebiete und Branchen",f4:"Arbeitssprachen",f5:"Anwälte in einem Team von über 30",sl:"Wer wir sind",st:"Wir beraten ausländische Investoren und ägyptische Unternehmen grenzüberschreitend und arbeiten mit internationalen Kanzleien zusammen, um für jeden Mandanten das beste Ergebnis zu erzielen.",hl:"Unsere Geschichte",hh:"Acht Jahrzehnte, eine Kanzlei.",el:"Unsere Expertise",eh:"20 Rechtsgebiete und Branchen",ep:"Unsere Anwälte sind bekannt für ihre Erfahrung in internationalen und nationalen Rechtsfragen, insbesondere bei der Streitbeilegung, und beraten Mandanten aus einer Vielzahl von Branchen und Sektoren.",tab1:"Rechtsgebiete",tab2:"Branchen",al:"Rechtsanwälte",ah:"Qualifizierte und erfahrene Rechtsanwälte",ap:"Mehr als 30 Mitarbeiter, darunter 15 Anwälte, von denen sich viele durch Postgraduiertenstudien in Ägypten und im Ausland fortbilden.",ab:"Zum Team",nl:"Netzwerke und Auszeichnungen",nh:"Netzwerke internationaler Anwaltskanzleien",n1:"German Professional Services Alliance unabhängiger Kanzleien, Prüfungs- und Beratungsgesellschaften für international tätige Unternehmen.",n2:"Cross Border Business Lawyers, ein weltweites Netzwerk von mehr als 60 unabhängigen Kanzleien auf fünf Kontinenten mit Sitz in Baden-Baden.",n3:"Ein One-Stop-Shop international erfahrener Anwälte für die gesamte MENA-Region.",fh:"Unsere Geschichte im Film",fp:"Ein Dokumentarfilm über acht Jahrzehnte der Kanzlei, von ihrer Gründung 1939 bis heute.",ft:"Demnächst",cl:"Kontakt",ch:"Sprechen Sie mit unseren Anwälten.",cp:"Wir befinden uns im Herzen von Kairo, an einer der berühmtesten Straßen der Innenstadt, nahe dem Alten Opernplatz.",c1:"Adresse",ca:"41 Abdel Khalek Sarwat St., Kairo, Ägypten",c2:"Telefon",c3:"E-Mail",copy:"© 2026 Kanzlei Karim Adel. Alle Rechte vorbehalten.",tag:"Konzept-Prototyp von innova village",since:"Seit",
+hist:[["1939","Dr. Saba Habashi, ehemaliger Richter und an der Sorbonne promoviert, gründet die Kanzlei als Pionier des internationalen Wirtschaftsrechts."],["1947","Er besteht als erster Jurist aus Ägypten und dem Nahen Osten das New Yorker Anwaltsexamen."],["1961","Sein Partner Adel Kamel übernimmt die Leitung und führt die Kanzlei durch die sozialistische Ära."],["1974","Das erste Investitionsanreizgesetz öffnet Ägypten wieder für ausländische Direktinvestitionen, und die Kanzlei besteht fort."],["2000","Karim Adel Kamel, ausgebildet in Kairo, Paris, Washington DC und New York, übernimmt die Leitung und modernisiert die Kanzlei."],["2015","Dr. Christian Ule, in Frankfurt und vor den DIFC-Gerichten zugelassener deutscher Rechtsanwalt, verstärkt die Kanzlei."]],
+pa:["Arbeitsrecht","Ausländische Direktinvestitionen","Bauaufträge & Ausschreibungen","Erbrecht","Gesellschaftsrecht und M&A","Handelsrecht","Immobilienrecht","Internationales Privatrecht und Völkerrecht","Schiedsgerichtsbarkeit, Prozessführung & Mediation","Vertragsrecht"],
+ind:["Banken, Versicherungen und Finanzmärkte","Bau, Immobilien, Infrastruktur","Energie, Öl & Gas","Handel und Produktion","Pharmazeutische Produkte","Privatkunden","Technologie und Telekommunikation","Tourismus und Gastgewerbe","Transport und Logistik","Unternehmensberatung"],
+pl:[["Karim Adel Kamel","Geschäftsführender Partner"],["Dr. Christian Ule","Senior Partner"],["Hatem Darweesh","Senior Partner"],["Bishoy Safwat","Partner"],["Hoda Abdel Saleh","Partnerin"]]}};
+
+
+const PS=['karim-adel-kamel','dr-christian-ule','hatem-darweesh','bishoy-safwat','hoda-abdel-saleh'];
+let tab=0;
+function render(L){
+ const d=T[L],D=KA.data;
+ $$('[data-t]').forEach(e=>{const v=d[e.dataset.t];if(v!=null)e.textContent=v});
+ KA.split($('.split'));
+ $('#evs').innerHTML=d.hist.map(([y,t])=>`<div class="ev" data-rv><b>${y}</b><p>${esc(t)}</p></div>`).join('');
+ rows();
+ $('#pt').innerHTML=PS.map((s,i)=>{const p=D.profiles[L][s]||D.profiles.en[s];return`<a href="attorney.html#${s}" data-rv="${i}"><span class="fr"><img src="img/att/${s}.webp" alt=""></span><small>${esc(p.role)}</small><b>${esc(p.name)}</b></a>`}).join('');
+ $('#ms').innerHTML=D.matters[L].filter((m,i)=>[0,7,13].includes(i)).map((m,i)=>`<a href="matters.html" data-rv="${i}"><small>${esc(m.cat)}</small><h3>${esc(m.title)}</h3><span>${esc(d.mall)}${arrow}</span></a>`).join('');
+ const lg=['gpsa','cbbl','mideast-law','legal-500','chambers-global-2026'].map(n=>`<img src="img/${n}.webp" alt="">`).join('');$('#mq').innerHTML=lg+lg;$('#mq2').innerHTML=lg+lg;
+ const n=D.news[L][0];$('#nw').href='article.html#'+n.slug;$('#nw').innerHTML=`<div class="im"><img src="img/news/${n.slug.slice(0,40)}.webp" alt=""></div><div><time datetime="${n.date}">${esc(new Date(n.date+'T12:00:00').toLocaleDateString(L==='de'?'de-DE':'en-GB',{day:'numeric',month:'long',year:'numeric'}))}</time><h3>${esc(n.title)}</h3><p class="muted">${esc(n.excerpt)}</p></div>`;
+ $$('.figs b').forEach(b=>b.textContent=b.dataset.n+(b.dataset.s||''));counted=false;count();
+}
+function rows(){
+ const L=KA.lang,ex=KA.data.expertise[L],types=[...new Set(ex.map(e=>e.type[0]))].sort((a,b)=>/Practice|Rechts/.test(a)?-1:1);
+ const it=ex.filter(e=>e.type[0]===types[tab]);
+ $('#rows').innerHTML=it.map(e=>`<a class="row" href="area.html#${e.slug}" data-img="img/exp/${e.fm}.webp"><span>${esc(e.title)}</span>${arrow}</a>`).join('');
+}
+$$('.ex .tabs button').forEach(b=>b.addEventListener('click',()=>{tab=+b.dataset.k;$$('.ex .tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));rows()}));
+document.addEventListener('pointerover',e=>{const r=e.target.closest('#rows .row');if(r)$('#exbg').style.backgroundImage=`url('${r.dataset.img}')`});
+const pt=$('#pt');$('#pp').addEventListener('click',()=>pt.scrollBy({left:-300,behavior:RM?'auto':'smooth'}));$('#pn').addEventListener('click',()=>pt.scrollBy({left:300,behavior:RM?'auto':'smooth'}));
+let counted=false;
+function count(){if(counted||RM)return;const f=$('.figs');const r=f.getBoundingClientRect();if(r.top<innerHeight*.9){counted=true;$$('.figs b').forEach(b=>{const n=+b.dataset.n,s=b.dataset.s||'',from=b.hasAttribute('data-raw')?1900:0,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1800),e=1-Math.pow(1-k,3);b.textContent=Math.round(from+(n-from)*e)+s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}}
+function line(){const t=$('#tl').getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.7-t.top)/t.height));$('#ln').style.transform=`scaleY(${p})`}
+addEventListener('scroll',()=>{count();line()},{passive:true});
+KA.on(render);
+}
+</script>
+</body>
+</html>

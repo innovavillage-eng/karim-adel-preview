@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Careers</title>
+<meta name="claude:search" content="The careers page of an Egyptian law firm with open roles for lawyers and legal assistants and an application form with CV upload. English or German. White and navy law firm website concept with a fixed side menu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.fm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fm .full{grid-column:1/-1}
+.ok{display:none;border:1px solid var(--navy);border-radius:4px;padding:22px;margin-top:20px;background:var(--paper)}
+.ok.on{display:block}
+@media(max-width:700px){.fm{grid-template-columns:minmax(0,1fr)}}
+
+.qs{display:grid;gap:4px;margin:0 0 60px}
+.qs p{margin:0;font:600 clamp(30px,4vw,56px)/1.15 "Barlow Condensed",sans-serif;color:rgba(0,45,97,.22);transition:color .8s}
+.qs p.in{color:var(--navy)}
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:100px}
+.job{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:34px;display:flex;flex-direction:column;gap:16px}
+.job h3{font-size:36px}.job p{margin:0}
+.job .btn{align-self:flex-start;margin-top:auto}
+@media(max-width:760px){.jobs{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-page="car">
+<div class="curtain" aria-hidden="true"><img src="img/logo.webp" alt=""></div>
+<div id="hdr"></div>
+<main id="main">
+<div id="hero"></div>
+<section class="sec"><div class="wrap">
+<div class="qs" id="qs"></div>
+<div class="jobs" id="jobs"></div>
+<div id="apply"><p class="lbl" id="fl"></p><h2 class="h2" id="fh" style="margin-bottom:30px"></h2>
+<form class="fm" id="form" novalidate>
+<div class="field"><label for="c_name" id="l_name"></label><input id="c_name" name="name" autocomplete="name"><span class="err" id="e_name"></span></div>
+<div class="field"><label for="c_mail" id="l_mail"></label><input id="c_mail" name="email" type="email" autocomplete="email"><span class="err" id="e_mail"></span></div>
+<div class="field"><label for="c_tel" id="l_tel"></label><input id="c_tel" name="tel" type="tel" autocomplete="tel"></div>
+<div class="field"><label for="c_pos" id="l_pos"></label><select id="c_pos" name="position"></select></div>
+<div class="field full"><label for="c_subj" id="l_subj"></label><input id="c_subj" name="subject"><span class="err" id="e_subj"></span></div>
+<div class="field full"><label for="c_msg" id="l_msg"></label><textarea id="c_msg" name="message"></textarea><span class="err" id="e_msg"></span></div>
+<div class="field full"><label for="c_cv" id="l_cv"></label><input id="c_cv" name="cv" type="file" accept=".pdf,.doc,.docx"><span class="note" id="n_cv"></span><span class="err" id="e_cv"></span></div>
+<div class="full"><button class="btn solid" type="submit" id="send"></button><div class="ok" id="ok" aria-live="polite"></div></div>
+</form></div>
+</div></section>
+</main>
+<div id="ftr"></div>
+<div class="ctag" id="ctag"></div>
+<div id="cur" aria-hidden="true"></div>
+<script src="js/site.js"></script>
+<script>
+{
+const {$,$$,esc,arrow,RM}=KA;
+const hero=(bg,crumbs,title,sub)=>`<section class="ph"><div class="bg" style="background-image:url('${bg}')"></div><div class="frame" aria-hidden="true"></div><div class="wrap in"><div class="crumb">${crumbs.map(([t,h])=>h?`<a href="${h}">${esc(t)}</a><span aria-hidden="true">/</span>`:`<span>${esc(t)}</span>`).join('')}</div><h1 class="split"${title.length>48?' style="font-size:clamp(30px,3.6vw,54px)"':''}>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:''}</div></section>`;
+const S={en:{t:"Join our team",s:"We offer a realistic perspective to becoming a partner and value a friendly and trusting office environment.",ap:"Apply",fl:"Application form",fh:"Send us your CV",name:"Name *",mail:"E-mail *",tel:"Phone",pos:"Position",subj:"Subject *",msg:"Message *",cv:"Attach your CV",ncv:"PDF or Word, maximum 2 MB.",send:"Send application",req:"Please fill in this field.",bad:"Please enter a valid email address.",big:"The file is larger than 2 MB.",ok:"Thank you. This is a design prototype, so your application was not sent anywhere."},
+de:{t:"Werden Sie Teil unseres Teams",s:"Wir bieten eine realistische Perspektive, Partner zu werden, und legen Wert auf eine freundliche und vertrauensvolle Arbeitsatmosphäre.",ap:"Bewerben",fl:"Bewerbungsformular",fh:"Senden Sie uns Ihren Lebenslauf",name:"Name *",mail:"E-Mail *",tel:"Telefon",pos:"Position",subj:"Betreff *",msg:"Nachricht *",cv:"Lebenslauf anhängen",ncv:"PDF oder Word, maximal 2 MB.",send:"Bewerbung senden",req:"Bitte füllen Sie dieses Feld aus.",bad:"Bitte geben Sie eine gültige E-Mail-Adresse ein.",big:"Die Datei ist größer als 2 MB.",ok:"Vielen Dank. Dies ist ein Design-Prototyp, Ihre Bewerbung wurde daher nicht versendet."}};
+let s;
+function render(L){
+ s=S[L];const u=KA.U[L],c=KA.data.careers[L];
+ $('#hero').innerHTML=hero('walk/06-attorneys.webp',[[u.home,'index.html'],[u.att,'attorneys.html'],[u.car]],s.t,s.s);KA.split($('.split'));
+ $('#qs').innerHTML=c.intro.map(q=>`<p>${esc(q)}</p>`).join('');
+ $('#jobs').innerHTML=c.jobs.map((j,i)=>`<article class="job" data-rv="${i}"><h3>${esc(j.title)}</h3><p>${esc(j.text)}</p><a class="btn" href="#apply" data-pos="${esc(j.title)}">${esc(s.ap)}</a></article>`).join('');
+ for(const k of['fl','fh'])$('#'+k).textContent=s[k];
+ for(const k of['name','mail','tel','pos','subj','msg','cv'])$('#l_'+k).textContent=s[k];
+ $('#n_cv').textContent=s.ncv;$('#send').textContent=s.send;
+ const v=$('#c_pos').value;$('#c_pos').innerHTML=c.jobs.map(j=>`<option>${esc(j.title)}</option>`).join('');
+ $$('#jobs [data-pos]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$('#c_pos').value=a.dataset.pos;$('#apply').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>$('#c_name').focus({preventScroll:true}),RM?0:600)}));
+ if('IntersectionObserver' in window&&!RM){const o=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{rootMargin:'-30% 0px -30% 0px'});$$('#qs p').forEach(p=>o.observe(p))}else $$('#qs p').forEach(p=>p.classList.add('in'));
+}
+KA.on(render);
+const req=[['c_name','e_name'],['c_mail','e_mail'],['c_subj','e_subj'],['c_msg','e_msg']];
+$('#form').addEventListener('input',e=>{const r=req.find(x=>x[0]===e.target.id);if(r)$('#'+r[1]).textContent=''});
+$('#form').addEventListener('submit',e=>{e.preventDefault();let first=null;
+ req.forEach(([i,er])=>{const el=$('#'+i);let m='';if(!el.value.trim())m=s.req;else if(i==='c_mail'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value))m=s.bad;$('#'+er).textContent=m;if(m&&!first)first=el});
+ const f=$('#c_cv').files[0];$('#e_cv').textContent=f&&f.size>2*1024*1024?s.big:'';if(f&&f.size>2*1024*1024&&!first)first=$('#c_cv');
+ if(first){first.focus();return}
+ $('#ok').textContent=s.ok;$('#ok').classList.add('on');e.target.reset();
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

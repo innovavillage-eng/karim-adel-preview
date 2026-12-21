@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Article</title>
+<meta name="claude:search" content="A legal commentary article page of an Egyptian law firm with a picture hero, date, the full text and a link back to all news. English or German.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.art{max-width:760px;margin:0 auto}
+.art time{font:italic 400 22px "Cormorant Garamond",serif;color:var(--navy)}
+.art .prose{font-size:19px;margin-top:24px}
+.art .prose p:first-child::first-letter{float:left;font:500 82px/.8 "Cormorant Garamond",serif;color:var(--navy);padding:8px 10px 0 0}
+.bk{display:inline-flex;margin-top:50px}
+</style>
+</head>
+<body data-page="news">
+<div class="curtain" aria-hidden="true"><img src="img/logo-navy.webp" alt=""></div>
+<div id="hdr"></div>
+<main id="main">
+<div id="hero"></div>
+<section class="sec"><div class="wrap"><article class="art"><time id="dt"></time><div class="prose" id="body" data-rv></div><a class="btn bk" href="news.html" id="bk"></a></article></div></section>
+</main>
+<div id="ftr"></div>
+<div class="ctag" id="ctag"></div>
+<div id="cur" aria-hidden="true"></div>
+<script src="js/site.js"></script>
+<script>
+{
+const {$,$$,esc,arrow,RM}=KA;
+const hero=(bg,crumbs,title,sub)=>`<section class="ph"><div class="wrap ph-g"><div><div class="crumb">${crumbs.map(([t,h])=>h?`<a href="${h}">${esc(t)}</a><span aria-hidden="true">/</span>`:`<span>${esc(t)}</span>`).join('')}</div><h1 class="split"${title.length>48?' style="font-size:clamp(36px,4.4vw,64px)"':''}>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:''}</div><div class="arch"><div class="bg" style="background-image:url('${bg}')"></div></div></div></section>`;
+const S={en:{bk:"All news"},de:{bk:"Alle News"}};
+function render(L){
+ const u=KA.U[L];let n=KA.data.news[L],a=n.find(x=>x.slug===location.hash.slice(1));
+ if(!a){a=n[0];history.replaceState(null,'','#'+a.slug)}
+ document.title=a.title;
+ $('#hero').innerHTML=hero(`img/news/${a.slug.slice(0,40)}.webp`,[[u.home,'index.html'],[u.news,'news.html']],a.title,'');KA.split($('.split'));
+ $('#dt').textContent=new Date(a.date+'T12:00:00').toLocaleDateString(L==='de'?'de-DE':'en-GB',{day:'numeric',month:'long',year:'numeric'});$('#dt').setAttribute('datetime',a.date);
+ $('#body').innerHTML=KA.blocks(a.blocks);$('#bk').textContent=S[L].bk;
+}
+KA.on(render);
+addEventListener('hashchange',()=>{render(KA.lang);scrollTo({top:0})});
+}
+</script>
+
+</body>
+</html>

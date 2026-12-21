@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expertise detail</title>
+<meta name="claude:search" content="A practice area or industry detail page of an Egyptian law firm: picture hero, description, a list of the other areas of the same kind and a contact prompt. English or German.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.ad{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:80px}
+.ad .prose{font-size:18px}
+.ad .prose p:first-child{font:italic 400 clamp(23px,2.2vw,28px)/1.45 "Crimson Pro",serif;color:var(--navy)}
+aside{position:sticky;top:120px;align-self:start}
+aside h2{font-size:30px;margin-bottom:12px}
+aside .row{font-size:21px;padding:14px 2px}
+.box{margin-top:34px;background:var(--navy);color:#fff;border-radius:4px;padding:30px}
+.box h3{font-size:28px;color:#fff;margin-bottom:18px}
+.box .btn{background:#fff;color:var(--navy);border-color:#fff}
+.pnx{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:60px;padding-top:26px;flex-wrap:wrap}
+.pnx a{text-decoration:none;font:500 24px "Barlow Condensed",sans-serif;color:var(--navy)}.pnx small{display:block;color:var(--mute);font:400 14px Barlow,sans-serif}
+@media(max-width:860px){.ad{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+</style>
+</head>
+<body data-page="exp">
+<div class="curtain" aria-hidden="true"><img src="img/logo.webp" alt=""></div>
+<div id="hdr"></div>
+<main id="main">
+<div id="hero"></div>
+<section class="sec"><div class="wrap"><div class="ad"><div><div class="prose" id="body" data-rv></div><div class="pnx" id="pnx"></div></div><aside><h2 id="oh"></h2><div id="others"></div><div class="box"><h3 id="bh"></h3><a class="btn solid" href="contact.html" id="bb"></a></div></aside></div></div></section>
+</main>
+<div id="ftr"></div>
+<div class="ctag" id="ctag"></div>
+<div id="cur" aria-hidden="true"></div>
+<script src="js/site.js"></script>
+<script>
+{
+const {$,$$,esc,arrow,RM}=KA;
+const hero=(bg,crumbs,title,sub)=>`<section class="ph"><div class="bg" style="background-image:url('${bg}')"></div><div class="frame" aria-hidden="true"></div><div class="wrap in"><div class="crumb">${crumbs.map(([t,h])=>h?`<a href="${h}">${esc(t)}</a><span aria-hidden="true">/</span>`:`<span>${esc(t)}</span>`).join('')}</div><h1 class="split"${title.length>48?' style="font-size:clamp(30px,3.6vw,54px)"':''}>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:''}</div></section>`;
+const S={en:{oh:"More in this area",bh:"Discuss your matter with our attorneys.",bb:"Contact us",p:"Previous",n:"Next"},de:{oh:"Mehr in diesem Bereich",bh:"Besprechen Sie Ihr Anliegen mit unseren Anwälten.",bb:"Kontakt",p:"Zurück",n:"Weiter"}};
+function render(L){
+ const s=S[L],u=KA.U[L],ex=KA.data.expertise[L];
+ let i=ex.findIndex(e=>e.slug===location.hash.slice(1));
+ if(i<0){const o=KA.data.expertise[L==='en'?'de':'en'].find(e=>e.slug===location.hash.slice(1));i=o?ex.findIndex(e=>e.fm===o.fm):0;if(i<0)i=0;history.replaceState(null,'','#'+ex[i].slug)}
+ const e=ex[i];document.title=e.title;
+ $('#hero').innerHTML=hero(`img/exp/${e.fm}.webp`,[[u.home,'index.html'],[u.exp,'expertise.html'],[e.type[0]]],e.title,'');KA.split($('.split'));
+ $('#body').innerHTML=KA.blocks(e.blocks);
+ $('#oh').textContent=s.oh;$('#bh').textContent=s.bh;$('#bb').textContent=s.bb;
+ $('#others').innerHTML=ex.filter(x=>x.type[0]===e.type[0]&&x!==e).map(x=>`<a class="row" href="area.html#${x.slug}"><span>${esc(x.title)}</span>${arrow}</a>`).join('');
+ const pv=ex[(i-1+ex.length)%ex.length],nx=ex[(i+1)%ex.length];
+ $('#pnx').innerHTML=`<a href="area.html#${pv.slug}"><small>${esc(s.p)}</small>${esc(pv.title)}</a><a href="area.html#${nx.slug}" style="text-align:right"><small>${esc(s.n)}</small>${esc(nx.title)}</a>`;
+}
+KA.on(render);
+addEventListener('hashchange',()=>{render(KA.lang);KA.reveal();scrollTo({top:0,behavior:RM?'auto':'smooth'})});
+}
+</script>
+
+</body>
+</html>

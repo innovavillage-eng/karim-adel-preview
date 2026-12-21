@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attorney profile</title>
+<meta name="claude:search" content="An attorney profile page of an Egyptian law firm: large cut-out portrait, role, admissions, languages and email, then tabs for biography, education, experience, memberships and practice areas, with previous and next attorney. English or German.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.ah{position:relative;padding-top:120px;border-bottom:1px solid var(--line)}
+.ah .frame{display:none}
+.ag{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:50px;align-items:end}
+.ag .info{padding-bottom:70px}
+.ag h1{font-size:clamp(48px,6vw,92px);margin:4px 0 28px}
+.ag .lbl{font-size:22px}
+.ag dl{display:grid;gap:18px;margin:0}.ag dt{font:500 13px Jost,sans-serif;color:var(--mute);text-transform:capitalize}.ag dd{margin:4px 0 0}
+.ag ul{margin:0;padding-left:1.1em}
+.por{align-self:end;justify-self:center;width:min(500px,100%);aspect-ratio:3/3.7;border-radius:999px 999px 0 0;background:var(--stone);overflow:hidden;position:relative}
+.por img{position:absolute;bottom:0;left:0;width:100%;transform:translateY(40px);opacity:0;transition:transform 1.4s cubic-bezier(.2,.8,.2,1),opacity 1.2s}
+body.ready .por img{transform:none;opacity:1}
+.pn{display:flex;gap:10px;margin-top:32px}
+.pn a{width:48px;height:48px;border:1px solid var(--line);border-radius:4px;display:grid;place-items:center;text-decoration:none;color:var(--navy)}
+.pn a:hover{background:var(--navy);color:#fff}
+.tw{display:grid;grid-template-columns:260px minmax(0,1fr);gap:70px}
+.tl{display:grid;gap:0;align-content:start;position:sticky;top:120px}
+.tl button{all:unset;cursor:pointer;font:500 24px "Cormorant Garamond",serif;color:var(--mute);padding:12px 0;border-bottom:1px solid var(--line)}
+.tl button[aria-selected=true]{color:var(--navy);font-style:italic}
+.tl button:focus-visible{outline:2px solid var(--navy)}
+.panel h2{font-size:clamp(34px,3.6vw,50px);margin-bottom:24px}
+.panel .prose{font-size:18px}
+.panel{animation:pin .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes pin{from{opacity:0;transform:translateY(16px)}}
+@media(max-width:860px){.ag,.tw{grid-template-columns:minmax(0,1fr)}.ag .info{padding-bottom:10px}.tl{position:static;grid-auto-flow:column;overflow-x:auto;gap:18px}.tl button{white-space:nowrap}.por{width:80%}}
+</style>
+</head>
+<body data-page="att">
+<div class="curtain" aria-hidden="true"><img src="img/logo-navy.webp" alt=""></div>
+<div id="hdr"></div>
+<main id="main">
+<section class="ah"><div class="frame" aria-hidden="true"></div><div class="wrap ag"><div class="info"><div class="crumb" id="crumb"></div><small class="lbl" id="role"></small><h1 id="nm"></h1><dl id="cv"></dl><div class="pn" id="pn"></div></div><div class="por"><img id="por" alt=""></div></div></section>
+<section class="sec"><div class="wrap tw"><div class="tl" role="tablist" id="tl"></div><div id="pan"></div></div></section>
+</main>
+<div id="ftr"></div>
+<div class="ctag" id="ctag"></div>
+<div id="cur" aria-hidden="true"></div>
+<script src="js/site.js"></script>
+<script>
+{
+const {$,$$,esc,arrow,RM}=KA;
+const hero=(bg,crumbs,title,sub)=>`<section class="ph"><div class="wrap ph-g"><div><div class="crumb">${crumbs.map(([t,h])=>h?`<a href="${h}">${esc(t)}</a><span aria-hidden="true">/</span>`:`<span>${esc(t)}</span>`).join('')}</div><h1 class="split"${title.length>48?' style="font-size:clamp(36px,4.4vw,64px)"':''}>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:''}</div><div class="arch"><div class="bg" style="background-image:url('${bg}')"></div></div></div></section>`;
+const S={en:{e:"Email",prev:"Previous attorney",next:"Next attorney"},de:{e:"E-Mail",prev:"Vorheriger Anwalt",next:"Nächster Anwalt"}};
+let tab=0;
+function render(L){
+ const d=KA.data,u=KA.U[L],s=S[L],ids=d.team.map(m=>m.slug);
+ let slug=location.hash.slice(1);if(!ids.includes(slug))slug=ids[0];
+ const p=d.profiles[L][slug]||d.profiles.en[slug],i=ids.indexOf(slug);
+ document.title=p.name;
+ $('#crumb').innerHTML=`<a href="index.html">${esc(u.home)}</a><span aria-hidden="true">/</span><a href="attorneys.html">${esc(u.att)}</a>`;
+ $('#role').textContent=p.role;$('#nm').textContent=p.name;
+ $('#por').src=`img/att/${slug}.webp`;$('#por').alt=p.name;
+ const cv=Object.entries(p.cv).filter(([k,v])=>v&&v.length&&!/mail/.test(k));
+ $('#cv').innerHTML=cv.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${Array.isArray(v)?`<ul>${v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:esc(v)}</dd></div>`).join('')+(p.email?`<div><dt>${esc(s.e)}</dt><dd><a href="mailto:${esc(p.email)}">${esc(p.email)}</a></dd></div>`:'');
+ const pv=ids[(i-1+ids.length)%ids.length],nx=ids[(i+1)%ids.length];
+ $('#pn').innerHTML=`<a href="attorney.html#${pv}" aria-label="${esc(s.prev)}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a href="attorney.html#${nx}" aria-label="${esc(s.next)}">${arrow}</a>`;
+ if(tab>=p.sections.length)tab=0;
+ $('#tl').innerHTML=p.sections.map((x,j)=>`<button type="button" role="tab" aria-selected="${j===tab}" data-j="${j}">${esc(x.title)}</button>`).join('');
+ const show=()=>{const x=p.sections[tab];$('#pan').innerHTML=x?`<div class="panel" role="tabpanel"><h2>${esc(x.title)}</h2><div class="prose">${KA.blocks(x.blocks)}</div></div>`:''};
+ $$('#tl button').forEach(b=>b.addEventListener('click',()=>{tab=+b.dataset.j;$$('#tl button').forEach(z=>z.setAttribute('aria-selected',z===b));show()}));
+ show();
+}
+KA.on(render);
+addEventListener('hashchange',()=>{tab=0;render(KA.lang);scrollTo({top:0,behavior:RM?'auto':'smooth'})});
+}
+</script>
+
+</body>
+</html>

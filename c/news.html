@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News</title>
+<meta name="claude:search" content="The news page of an Egyptian law firm: legal commentary articles as large picture cards with date and summary, each opening the full article. English or German.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.ng{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:40px 28px}
+.nc{display:block;text-decoration:none;color:var(--ink)}
+.nc .im{aspect-ratio:4/3;overflow:hidden;border-radius:4px}.nc img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.nc:hover img{transform:scale(1.05)}
+.nc .tx{padding:20px 2px 0}
+.nc time{font:400 14px Barlow,sans-serif;color:var(--mute)}
+.nc h3{font-size:28px;line-height:1.15;margin:8px 0 12px}
+.nc p{margin:0;color:var(--mute);font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+</style>
+</head>
+<body data-page="news">
+<div class="curtain" aria-hidden="true"><img src="img/logo.webp" alt=""></div>
+<div id="hdr"></div>
+<main id="main">
+<div id="hero"></div>
+<section class="sec"><div class="wrap"><div class="ng" id="ng"></div><p class="note" id="nn" style="margin-top:30px"></p></div></section>
+</main>
+<div id="ftr"></div>
+<div class="ctag" id="ctag"></div>
+<div id="cur" aria-hidden="true"></div>
+<script src="js/site.js"></script>
+<script>
+{
+const {$,$$,esc,arrow,RM}=KA;
+const hero=(bg,crumbs,title,sub)=>`<section class="ph"><div class="bg" style="background-image:url('${bg}')"></div><div class="frame" aria-hidden="true"></div><div class="wrap in"><div class="crumb">${crumbs.map(([t,h])=>h?`<a href="${h}">${esc(t)}</a><span aria-hidden="true">/</span>`:`<span>${esc(t)}</span>`).join('')}</div><h1 class="split"${title.length>48?' style="font-size:clamp(30px,3.6vw,54px)"':''}>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:''}</div></section>`;
+const S={en:{t:"News",s:"Legal commentary and updates from our attorneys.",nn:"The German version of the site holds more articles than the English one."},de:{t:"News",s:"Rechtliche Kommentare und Neuigkeiten unserer Anwälte.",nn:""}};
+const fmt=(d,L)=>new Date(d+'T12:00:00').toLocaleDateString(L==='de'?'de-DE':'en-GB',{day:'numeric',month:'long',year:'numeric'});
+function render(L){
+ const s=S[L],u=KA.U[L],n=KA.data.news[L];
+ $('#hero').innerHTML=hero('walk/08-managing.webp',[[u.home,'index.html'],[u.news]],s.t,s.s);KA.split($('.split'));
+ $('#ng').innerHTML=n.map((a,i)=>`<a class="nc" href="article.html#${a.slug}" data-rv="${i%3}"><div class="im"><img src="img/news/${a.slug.slice(0,40)}.webp" alt="" loading="lazy"></div><div class="tx"><time datetime="${a.date}">${esc(fmt(a.date,L))}</time><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p></div></a>`).join('');
+ $('#nn').textContent=s.nn;
+}
+KA.on(render);
+}
+</script>
+
+</body>
+</html>

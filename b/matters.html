@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selected matters</title>
+<meta name="claude:search" content="A showcase of selected matters of an Egyptian law firm, filterable by category, with each matter opening a detail panel. Content comes from the firm published achievements. English or German.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.top{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.mc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:14px;min-height:300px;padding:32px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ivory);position:relative;overflow:hidden;isolation:isolate;transition:color .5s}
+.mc::before{content:"";position:absolute;inset:0;background:var(--navy);clip-path:circle(0 at 0 100%);transition:clip-path .8s cubic-bezier(.65,0,.2,1);z-index:-1}
+.mc:hover,.mc:focus-visible{color:#fff}.mc:hover::before,.mc:focus-visible::before{clip-path:circle(150% at 0 100%)}
+.mc:hover h3,.mc:focus-visible h3{color:#fff}.mc:hover p,.mc:focus-visible p,.mc:hover small,.mc:focus-visible small{color:#dfe7f2}
+.mc:focus-visible{outline:2px solid var(--navy);outline-offset:-2px}
+.mc small{font:400 14px Jost,sans-serif;color:var(--mute);transition:color .5s}
+.mc h3{font-size:28px;line-height:1.15;transition:color .5s}
+.mc p{margin:0;color:var(--mute);font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;transition:color .5s}
+.mc .go{margin-top:auto;display:flex;align-items:center;gap:8px;font:500 14px Jost,sans-serif}
+.hide{display:none}
+dialog{width:min(1000px,94vw);max-height:90vh;border:0;border-radius:4px;padding:0;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(10,35,71,.7)}
+.dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.dg .im{background:var(--stone) center/cover;min-height:360px}
+.dg .tx{padding:44px 40px;overflow:auto;max-height:90vh}
+.dg h2{font-size:clamp(30px,3vw,42px);margin:6px 0 18px}
+.dx{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.dx button{all:unset;cursor:pointer;min-height:44px;padding:0 18px;border:1px solid var(--navy);border-radius:4px;display:inline-flex;align-items:center;font:500 14px Jost,sans-serif;color:var(--navy)}
+.dx button:hover{background:var(--navy);color:#fff}
+.dx button:focus-visible{outline:2px solid var(--navy)}
+@media(max-width:760px){.dg{grid-template-columns:minmax(0,1fr)}.dg .im{min-height:180px}}
+</style>
+</head>
+<body data-page="mat">
+<div class="curtain" aria-hidden="true"><img src="img/logo-navy.webp" alt=""></div>
+<div id="hdr"></div>
+<main id="main">
+<div id="hero"></div>
+<section class="sec"><div class="wrap"><div class="top"><div><p class="lbl" id="ml"></p><h2 class="h2" id="mh" data-rv></h2></div><div class="tabs" id="flt" role="group"></div></div><div class="mg" id="mg"></div><p class="note" id="src" style="margin-top:30px"></p></div></section>
+<dialog id="dlg"><div class="dg"><div class="im" id="dim"></div><div class="tx"><small class="lbl" id="dcat"></small><h2 id="dt"></h2><p id="dp"></p><div class="dx"><button type="button" id="dpv"></button><button type="button" id="dnx"></button><button type="button" id="dcl"></button></div></div></div></dialog>
+</main>
+<div id="ftr"></div>
+<div class="ctag" id="ctag"></div>
+<div id="cur" aria-hidden="true"></div>
+<script src="js/site.js"></script>
+<script>
+{
+const {$,$$,esc,arrow,RM}=KA;
+const hero=(bg,crumbs,title,sub)=>`<section class="ph"><div class="wrap ph-g"><div><div class="crumb">${crumbs.map(([t,h])=>h?`<a href="${h}">${esc(t)}</a><span aria-hidden="true">/</span>`:`<span>${esc(t)}</span>`).join('')}</div><h1 class="split"${title.length>48?' style="font-size:clamp(36px,4.4vw,64px)"':''}>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:''}</div><div class="arch"><div class="bg" style="background-image:url('${bg}')"></div></div></div></section>`;
+const S={en:{t:"Selected matters",s:"A selection of transactions, disputes and market entries the office has handled.",ml:"Our work",mh:"Matters that shaped our practice",all:"All",go:"View matter",src:"Content taken from the achievements published on the firm's current website.",p:"Previous",n:"Next",c:"Close"},
+de:{t:"Ausgewählte Referenzen",s:"Eine Auswahl von Transaktionen, Streitigkeiten und Markteintritten, die die Kanzlei begleitet hat.",ml:"Unsere Arbeit",mh:"Mandate, die unsere Praxis geprägt haben",all:"Alle",go:"Mandat ansehen",src:"Inhalte aus den auf der aktuellen Website der Kanzlei veröffentlichten Erfolgen.",p:"Zurück",n:"Weiter",c:"Schließen"}};
+const IMG={"Corporate and M&A":"07-partner","Gesellschaftsrecht und M&A":"07-partner","Disputes":"09-boardroom","Streitbeilegung":"09-boardroom","Market entry":"01-facade","Markteintritt":"01-facade","Hospitality":"05-reception","Hotellerie":"05-reception","Employment":"06-attorneys","Arbeitsrecht":"06-attorneys","Commercial":"08-managing","Handelsrecht":"08-managing","Energy":"02-lobby","Energie":"02-lobby"};
+let f='all',cur=0,list=[];
+function render(L){
+ const s=S[L],u=KA.U[L];list=KA.data.matters[L];
+ $('#hero').innerHTML=hero('walk/09-boardroom.webp',[[u.home,'index.html'],[u.mat]],s.t,s.s);KA.split($('.split'));
+ for(const k of['ml','mh','src'])$('#'+k).textContent=s[k];
+ const cats=[...new Set(list.map(m=>m.cat))];
+ if(f!=='all'&&!cats.includes(f))f='all';
+ $('#flt').innerHTML=[['all',s.all+' '+list.length],...cats.map(c=>[c,c+' '+list.filter(m=>m.cat===c).length])].map(([k,t])=>`<button type="button" data-f="${esc(k)}" aria-pressed="${k===f}">${esc(t)}</button>`).join('');
+ $('#mg').innerHTML=list.map((m,i)=>`<button type="button" class="mc" data-i="${i}" data-c="${esc(m.cat)}" data-rv="${i%3}"><small>${esc(m.cat)}</small><h3>${esc(m.title)}</h3><p>${esc(m.text)}</p><span class="go">${esc(s.go)}${arrow}</span></button>`).join('');
+ $$('#flt button').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;$$('#flt button').forEach(x=>x.setAttribute('aria-pressed',x===b));apply()}));
+ $$('#mg .mc').forEach(b=>b.addEventListener('click',()=>openM(+b.dataset.i)));
+ $('#dpv').textContent=s.p;$('#dnx').textContent=s.n;$('#dcl').textContent=s.c;
+ apply();
+}
+function apply(){$$('#mg .mc').forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.c!==f))}
+const dlg=$('#dlg');
+function openM(i){cur=(i+list.length)%list.length;const m=list[cur];$('#dim').style.backgroundImage=`url('walk/${IMG[m.cat]||'05-reception'}.webp')`;$('#dcat').textContent=m.cat;$('#dt').textContent=m.title;$('#dp').textContent=m.text;if(!dlg.open)dlg.showModal()}
+$('#dpv').addEventListener('click',()=>openM(cur-1));$('#dnx').addEventListener('click',()=>openM(cur+1));$('#dcl').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+KA.on(render);
+}
+</script>
+
+</body>
+</html>
