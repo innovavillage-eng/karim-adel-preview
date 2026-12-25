@@ -12,7 +12,7 @@ s5:"Welcome to Karim Adel.",
 s6:"Where every mandate begins.",
 s7:"Disputes are prepared, contracts negotiated and deals closed here.",b1:"Book a consultation",b2:"Our expertise",
 note:"Prototype · photos of the office, edited",
-fl:[["G","Ground floor"],["1","First floor"],["2","Second floor"]]},
+fl:["G","1","2"]},
 de:{scene:(n,t)=>`Szene ${n} von ${t}`,places:["Die Straße","Das Gebäude","Der Eingang","Der Aufzug","Zweiter Stock","Empfang","Konferenzraum"],rail:"Orte des Rundgangs",
 k0:"41 Abdel Khalek Sarwat Straße, Kairo",t0:"Seit 1939",s0:"Eine Kanzlei im Herzen Kairos seit mehr als acht Jahrzehnten.",hint:"Scrollen Sie hinein",
 s1:"Eine historische Adresse in der Innenstadt nahe dem Alten Opernplatz.",
@@ -22,7 +22,7 @@ s5:"Willkommen bei Karim Adel.",
 s6:"Wo jedes Mandat beginnt.",
 s7:"Hier werden Streitigkeiten vorbereitet, Verträge verhandelt und Transaktionen abgeschlossen.",b1:"Beratung vereinbaren",b2:"Unsere Expertise",
 note:"Prototyp · bearbeitete Fotos der Kanzlei",
-fl:[["E","Erdgeschoss"],["1","Erster Stock"],["2","Zweiter Stock"]]}};
+fl:["E","1","2"]}};
 const PLACE=[0,1,2,3,3,4,5,6]; /* scene in the list below -> place in the walk */
 
 /* scenes: photo, scroll range, zoom from and to, focal point in the photo */
@@ -37,8 +37,8 @@ const SC=[
  {k:'boardroom-deep',r:[.86,1],z:[1.12,1],f:[.5,.5],sx:.55,m:{z:[1.18,1],f:[.5,.55]}}];
 /* m: framing for phones, where the photo sits above the text. w is the share of the photo's width that stays in view, pan slides sideways */
 
-let t=0,tc=0,need=true,L='en',yi=-1,pi=-1;
-const tour=$('#tour'),cv=$('#tc'),cx=cv.getContext('2d'),caps=$$('.tcap'),bar=$('#tbar');
+let t=0,tc=0,need=true,L='en',pi=-1;
+const tour=$('#tour'),cv=$('#tc'),cx=cv.getContext('2d'),caps=$$('.tcap'),dial=$('#fdial');
 const IM={};
 [...new Set(SC.map(s=>s.k))].forEach(k=>{const i=new Image();i.decoding='async';i.onload=()=>{need=true};i.src='tour/'+k+'.webp';IM[k]=i});
 let W=0,H=0,DPR=1;
@@ -74,22 +74,21 @@ function frame(v){
  if(s<SC.length-1&&p>1-XF){const k=ease((p-(1-XF))/XF);photo(SC[s],p,1);photo(SC[s+1],0,k)}
  else photo(SC[s],p,1);
  if(SC[s].ride){const g=clamp(p/.14,0,1)*(1-clamp((p-.8)/.14,0,1));bars(ease(g),1);cx.fillStyle=`rgba(8,6,4,${.25*g})`;cx.fillRect(0,0,W,H)}
- caps.forEach(c=>{const i=+c.dataset.s;let o=0;
-  if(i===s){o=mob()?(s===0?1:clamp(p/.08,0,1))*(s===SC.length-1?1:clamp((1-p)/.08,0,1)):s===0?clamp((.78-p)/.16,0,1):s===SC.length-1?clamp(p/.1,0,1):clamp(p/.1,0,1)*clamp((.78-p)/.12,0,1)}
-  c.style.opacity=o;c.classList.toggle('on',o>.5);c.style.transform=(mob()||c.classList.contains('low'))?`translateY(${(1-o)*14}px)`:`translateY(calc(-50% + ${(1-o)*14}px))`});
- if(SC[s].ride){const yp=clamp((p-.16)/.62,0,1),F=TT[L].fl,k=Math.round(yp*(F.length-1));
-  $('.needle').setAttribute('transform',`rotate(${-62+124*yp} 160 170)`);
-  if(k!==yi){yi=k;$('#yr').textContent=F[k][0];$('#ytx').textContent=F[k][1];$$('.ticks text').forEach((e,j)=>e.classList.toggle('on',j===k))}}
+ /* captions: one per place; the lift keeps its words from arriving to leaving */
+ caps.forEach(c=>{const i=+c.dataset.s,last=SC.length-1,inn=clamp(p/.1,0,1),out=clamp((1-p)/.1,0,1);let o=0;
+  if(i===s)o=(s===0?1:inn)*(s===last||s===3?1:out);else if(i===3&&s===4)o=out;
+  c.style.opacity=o;c.classList.toggle('on',o>.5);c.style.transform=`translateY(${(1-o)*12}px)`});
+ const rd=SC[s].ride;dial.classList.toggle('on',!!rd&&p>.1&&p<.86);
+ if(rd)$('.needle').setAttribute('transform',`rotate(${-62+124*ease(clamp((p-.2)/.56,0,1))} 75 78)`);
  if(PLACE[s]!==pi){pi=PLACE[s];$$('#rail button').forEach((b,j)=>{b.classList.toggle('past',j<pi);if(j===pi)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})}
- bar.style.width=(v*100)+'%';
 }
-function ticks(){const g=$('.ticks'),F=TT[L].fl;g.innerHTML=F.map((y,i)=>{const a=(-62+124*(i/(F.length-1)))*Math.PI/180,q=(r)=>[160+Math.sin(a)*r,170-Math.cos(a)*r],[x1,y1]=q(130),[x2,y2]=q(116),[tx,ty]=q(94);return`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><text x="${tx}" y="${ty+10}">${y[0]}</text>`}).join('')}
+function ticks(){$('.ticks').innerHTML=TT[L].fl.map((t,i)=>`<text x="${[26,75,124][i]}" y="${[64,31,64][i]}">${t}</text>`).join('')}
 function places(){const P=TT[L].places,r=$('#rail');r.setAttribute('aria-label',TT[L].rail);
  r.innerHTML=P.map(p=>`<button type="button"><span>${p}</span><i aria-hidden="true"></i></button>`).join('');
  $$('button',r).forEach((b,j)=>b.addEventListener('click',()=>{const [a,z]=SC[PLACE.indexOf(j)].r,st=$('#stage'),top=parseFloat(getComputedStyle(st).top)||0,v=j?a+(z-a)*.3:0;
   scrollTo({top:tour.getBoundingClientRect().top+scrollY-top+v*(tour.offsetHeight-st.offsetHeight),behavior:RM?'auto':'smooth'})}));
  $$('[data-place]').forEach(e=>{const n=+e.dataset.place;e.textContent=e.classList.contains('k')?TT[L].scene(n+1,P.length):P[n]});pi=-1}
 function loop(){t=prog();const d=t-tc;if(Math.abs(d)>.0004||need){tc=RM?t:tc+d*.14;frame(tc);need=false}requestAnimationFrame(loop)}
-function lang(l){L=l in TT?l:'en';$$('[data-tt]').forEach(e=>{const v=TT[L][e.dataset.tt];if(typeof v==='string')e.textContent=v});ticks();places();yi=-1;need=true}
+function lang(l){L=l in TT?l:'en';$$('[data-tt]').forEach(e=>{const v=TT[L][e.dataset.tt];if(typeof v==='string')e.textContent=v});ticks();places();need=true}
 KA.on(lang);size();requestAnimationFrame(loop);
 }
