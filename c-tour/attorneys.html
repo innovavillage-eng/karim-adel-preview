@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attorneys</title>
+<meta name="claude:search" content="The team page of an Egyptian law firm: a filterable grid of partners, counsels and associates with cut-out portraits on navy panels, each opening a profile. English or German. White and navy law firm website concept with a fixed side menu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=4">
+<style>
+.top{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:40px 26px}
+.pc{display:block;text-decoration:none;color:var(--navy)}
+.pc .fr{display:block;position:relative;aspect-ratio:3/3.8;border-radius:0;overflow:hidden;background:var(--stone);transition:background .5s}
+.pc img{position:absolute;left:50%;bottom:0;width:100%;transform:translateX(-50%);transition:transform .8s cubic-bezier(.2,.8,.2,1);transform-origin:bottom}
+.pc .tx{display:block;padding:18px 4px 0}
+.pc small{display:block;font:400 14px Barlow,sans-serif;color:var(--mute)}
+.pc b{display:flex;justify-content:space-between;align-items:center;gap:10px;font:500 26px/1.15 "Barlow Condensed",sans-serif;margin-top:4px}
+.pc b svg{opacity:0;transform:translateX(-8px);transition:.4s}
+.pc:hover .fr{background:#dcd3c2}.pc:hover img{transform:translateX(-50%) scale(1.05)}.pc:hover b svg{opacity:1;transform:none}
+.pc.join{display:grid;place-items:center;text-align:center;background:var(--navy);color:#fff;border-radius:0;padding:60px 30px;aspect-ratio:3/3.8}
+.pc.join h3{font-size:32px;color:#fff;margin-bottom:12px}.pc.join p{color:#dfe7f2;margin:0 0 22px}
+.hide{display:none}
+
+.pc .fr{background:var(--paper)}.pc b{text-transform:uppercase}
+.pc.join{border-radius:0}
+</style>
+</head>
+<body data-page="att">
+<div class="curtain" aria-hidden="true"><img src="img/logo.webp" alt=""></div>
+<div id="hdr"></div>
+<main id="main">
+<div id="hero"></div>
+<section class="sec"><div class="wrap">
+<div class="top"><div><p class="lbl" id="tl"></p><h2 class="h2" id="th" data-rv></h2></div><div class="tabs" role="group" id="flt"></div></div>
+<div class="grid" id="grid"></div>
+</div></section>
+</main>
+<div id="ftr"></div>
+<div class="ctag" id="ctag"></div>
+<div id="cur" aria-hidden="true"></div>
+<script src="js/site.js?v=4"></script>
+<script>
+{
+const {$,$$,esc,arrow,RM}=KA;
+const hero=(bg,crumbs,title,sub)=>`<section class="ph"><div class="bg" style="background-image:url('${bg}')"></div><div class="frame" aria-hidden="true"></div><div class="wrap in"><div class="crumb">${crumbs.map(([t,h])=>h?`<a href="${h}">${esc(t)}</a><span aria-hidden="true">/</span>`:`<span>${esc(t)}</span>`).join('')}</div><h1 class="split"${title.length>48?' style="font-size:clamp(30px,3.6vw,54px)"':''}>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:''}</div></section>`;
+const S={en:{t:"Attorneys",tl:"Our team",th:"Fully qualified and experienced attorneys",all:"All",g:{p:"Partners",c:"Counsels and consultants",a:"Associates"},jt:"Join our team",jp:"We are looking for lawyers and legal assistants.",jb:"Open positions"},
+de:{t:"Rechtsanwälte",tl:"Unser Team",th:"Qualifizierte und erfahrene Rechtsanwälte",all:"Alle",g:{p:"Partner",c:"Berater",a:"Associates"},jt:"Werden Sie Teil unseres Teams",jp:"Wir suchen Anwälte und Rechtsanwaltsfachangestellte.",jb:"Freie Stellen"}};
+let f='all';
+function render(L){
+ const s=S[L],d=KA.data,u=KA.U[L];
+ $('#hero').innerHTML=hero('walk/06-attorneys.webp',[[u.home,'index.html'],[u.att]],s.t,d.intros[L].att);KA.split($('.split'));
+ $('#tl').textContent=s.tl;$('#th').textContent=s.th;
+ $('#flt').innerHTML=[['all',s.all],['p',s.g.p],['c',s.g.c],['a',s.g.a]].map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${k===f}">${esc(t)}</button>`).join('');
+ $('#grid').innerHTML=d.team.map((m,i)=>{const p=d.profiles[L][m.slug]||d.profiles.en[m.slug];return`<a class="pc" data-g="${m.g}" href="attorney.html#${m.slug}" data-rv="${i%4}"><span class="fr"><img src="img/att/${m.slug}.webp" alt="" ${i>7?'loading="lazy"':''}></span><span class="tx"><small>${esc(p.role)}</small><b>${esc(p.name)}${arrow}</b></span></a>`}).join('')+`<div class="pc join" data-g="join"><div><h3>${esc(s.jt)}</h3><p>${esc(s.jp)}</p><a class="btn" href="careers.html">${esc(s.jb)}</a></div></div>`;
+ $$('#flt button').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;$$('#flt button').forEach(x=>x.setAttribute('aria-pressed',x===b));apply()}));
+ apply();
+}
+function apply(){$$('#grid .pc').forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.g!==f&&c.dataset.g!=='join'))}
+KA.on(render);
+}
+</script>
+
+</body>
+</html>

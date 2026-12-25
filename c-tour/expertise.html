@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expertise</title>
+<meta name="claude:search" content="The expertise page of an Egyptian law firm listing 20 practice areas and industries as large rows; hovering a row floats a preview picture and each row opens a detail page. English or German. White and navy law firm website concept with a fixed side menu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=4">
+<style>
+.grp{margin-top:70px}
+.grp h2{font-size:clamp(34px,3.6vw,50px);margin-bottom:20px;display:flex;align-items:baseline;gap:14px}
+.grp h2 span{font:600 24px "Barlow Condensed",sans-serif;color:var(--mute)}
+#peek{position:fixed;left:0;top:0;width:260px;aspect-ratio:4/5;border-radius:0;overflow:hidden;pointer-events:none;z-index:30;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .35s,transform .35s;background:var(--stone) center/cover}
+#peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media(hover:none){#peek{display:none}}
+</style>
+</head>
+<body data-page="exp">
+<div class="curtain" aria-hidden="true"><img src="img/logo.webp" alt=""></div>
+<div id="hdr"></div>
+<main id="main">
+<div id="hero"></div>
+<section class="sec"><div class="wrap"><p class="lbl" id="el"></p><p class="lead" id="ep" data-rv></p><div id="groups"></div></div></section>
+<div id="peek" aria-hidden="true"></div>
+</main>
+<div id="ftr"></div>
+<div class="ctag" id="ctag"></div>
+<div id="cur" aria-hidden="true"></div>
+<script src="js/site.js?v=4"></script>
+<script>
+{
+const {$,$$,esc,arrow,RM}=KA;
+const hero=(bg,crumbs,title,sub)=>`<section class="ph"><div class="bg" style="background-image:url('${bg}')"></div><div class="frame" aria-hidden="true"></div><div class="wrap in"><div class="crumb">${crumbs.map(([t,h])=>h?`<a href="${h}">${esc(t)}</a><span aria-hidden="true">/</span>`:`<span>${esc(t)}</span>`).join('')}</div><h1 class="split"${title.length>48?' style="font-size:clamp(30px,3.6vw,54px)"':''}>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:''}</div></section>`;
+const S={en:{t:"Expertise",s:"Twenty practice areas and industries, from arbitration to foreign direct investment.",el:"Our expertise",ep:"Our lawyers are renowned for their experience in international and domestic legal matters, in particular dispute resolution, and advise clients across a wide range of industries and sectors."},
+de:{t:"Expertise",s:"Zwanzig Rechtsgebiete und Branchen, von der Schiedsgerichtsbarkeit bis zu ausländischen Direktinvestitionen.",el:"Unsere Expertise",ep:"Unsere Anwälte sind bekannt für ihre Erfahrung in internationalen und nationalen Rechtsfragen, insbesondere bei der Streitbeilegung, und beraten Mandanten aus einer Vielzahl von Branchen und Sektoren."}};
+function render(L){
+ const s=S[L],u=KA.U[L],ex=KA.data.expertise[L];
+ $('#hero').innerHTML=hero('walk/05-reception.webp',[[u.home,'index.html'],[u.exp]],s.t,s.s);KA.split($('.split'));
+ $('#el').textContent=s.el;$('#ep').textContent=s.ep;
+ const types=[...new Set(ex.map(e=>e.type[0]))].sort((a,b)=>/Practice|Rechts/.test(a)?-1:1);
+ $('#groups').innerHTML=types.map(t=>{const it=ex.filter(e=>e.type[0]===t);return`<div class="grp"><h2 data-rv>${esc(t)}<span>${it.length}</span></h2><div class="rows">${it.map((e,i)=>`<a class="row" data-rv="${i%2}" href="area.html#${e.slug}" data-img="img/exp/${e.fm}.webp"><span>${esc(e.title)}</span>${arrow}</a>`).join('')}</div></div>`}).join('');
+}
+KA.on(render);
+const pk=$('#peek');
+document.addEventListener('pointermove',e=>{const r=e.target.closest('.row[data-img]');if(r&&!RM){pk.style.backgroundImage=`url('${r.dataset.img}')`;pk.style.left=e.clientX+180+'px';pk.style.top=e.clientY+'px';pk.classList.add('on')}else pk.classList.remove('on')});
+}
+</script>
+
+</body>
+</html>

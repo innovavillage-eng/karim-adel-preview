@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About the firm</title>
+<meta name="claude:search" content="The about page of an Egyptian international business law firm founded in 1939. Visitors read the firm history with a sticky year rail, Legal 500 rankings, networks and languages, in English or German. White and navy law firm website concept with a fixed side menu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=4">
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:70px;align-items:center}
+.pic{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:4/3;clip-path:inset(100% 0 0 0);transition:clip-path 1.6s cubic-bezier(.65,0,.2,1)}
+.pic.in{clip-path:inset(0)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.story{display:grid;grid-template-columns:220px minmax(0,1fr);gap:70px}
+.rail{position:sticky;top:120px;align-self:start;display:grid;gap:2px;border-left:1px solid var(--line);padding-left:20px}
+.rail b{font:500 26px "Barlow Condensed",sans-serif;color:rgba(0,45,97,.28);transition:color .5s}
+.rail b.on{color:var(--navy)}
+.chap{padding:34px 0 50px;border-top:1px solid var(--line)}
+.chap .yr{font:600 clamp(54px,7vw,96px)/1 "Barlow Condensed",sans-serif;color:var(--navy);margin-bottom:16px}
+.chap p{margin:0;font-size:18px;max-width:62ch}
+.rank{background:var(--navy);color:#fff}
+.rank h2,.rank .lbl{color:#fff}.rank .lbl::before{background:#fff}
+.qwrap{display:grid;grid-template-columns:160px minmax(0,1fr);gap:56px;align-items:center;margin-top:44px}
+.qwrap>img{width:140px;justify-self:center}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;padding-right:10px}
+.slide h3{font:500 16px Barlow,sans-serif;color:#c9d6ea;margin-bottom:14px}
+.slide blockquote{margin:0;font:italic 400 clamp(26px,3vw,38px)/1.35 "Crimson Pro",serif;color:#fff}
+.qnav{display:flex;gap:10px;margin-top:30px;align-items:center}
+.qnav button{all:unset;cursor:pointer;width:48px;height:48px;border:1px solid rgba(255,255,255,.4);border-radius:4px;display:grid;place-items:center;color:#fff}
+.qnav button:hover{background:#fff;color:var(--navy)}
+.qnav button:focus-visible{outline:2px solid #fff}
+.dots{display:flex;gap:8px;align-items:center;margin-left:14px}.dots i{width:26px;height:1px;background:rgba(255,255,255,.35)}.dots i.on{background:#fff;height:2px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
+.card{background:var(--navy);color:#fff;border-radius:4px;padding:34px;transition:transform .5s}
+.card:hover{transform:translateY(-6px)}
+.card img{height:44px;width:auto;margin-bottom:22px}
+.card p{margin:0;color:#dfe7f2;font-size:16px}
+.langs{display:flex;overflow:hidden;border-block:1px solid var(--line);padding:30px 0}
+.langs div{display:flex;gap:70px;padding-right:70px;flex:none;animation:mq 30s linear infinite;font:700 clamp(44px,7vw,96px)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--navy)}
+.langs div span:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--navy)}
+@keyframes mq{to{transform:translateX(-100%)}}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+@media(max-width:860px){.intro,.story,.qwrap{grid-template-columns:minmax(0,1fr)}.rail{display:none}.cards{grid-template-columns:minmax(0,1fr)}.qwrap>img{justify-self:start;width:100px}}
+</style>
+</head>
+<body data-page="about">
+<div class="curtain" aria-hidden="true"><img src="img/logo.webp" alt=""></div>
+<div id="hdr"></div>
+<main id="main">
+<div id="hero"></div>
+<section class="sec"><div class="wrap intro">
+<div class="pic" id="pic"><img src="img/about-firm.webp" alt="The Karim Adel attorneys and counsellors at law sign at the office entrance"></div>
+<div><p class="lbl" id="il"></p><h2 class="h2" id="ih" data-rv></h2><p class="lead" id="ip" data-rv="1"></p><div class="cta" data-rv="2"><a class="btn solid" href="matters.html" id="b1"></a><a class="btn" href="https://karimadel.ibusinesskey.com/wp-content/uploads/2026/10/KARIM-ADEL-Firm-Profile.pdf" target="_blank" rel="noopener" id="b2"></a></div></div>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap story"><div class="rail" id="rail" aria-hidden="true"></div><div id="chaps"></div></div></section>
+<section class="sec rank"><div class="wrap"><p class="lbl" id="rl"></p><h2 class="h2" id="rh" data-rv></h2>
+<div class="qwrap"><img src="img/legal-500.webp" alt="The Legal 500"><div><div class="slides" id="slides" tabindex="0" aria-roledescription="carousel"></div><div class="qnav"><button type="button" id="prev" aria-label="Previous"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" id="next" aria-label="Next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><div class="dots" id="dots" aria-hidden="true"></div></div></div></div>
+</div></section>
+<section class="sec"><div class="wrap"><p class="lbl" id="nl"></p><h2 class="h2" id="nh" data-rv></h2><div class="cards" id="cards"></div></div></section>
+<section class="langs" aria-label="Working languages"><div id="lg"></div><div id="lg2" aria-hidden="true"></div></section>
+</main>
+<div id="ftr"></div>
+<div class="ctag" id="ctag"></div>
+<div id="cur" aria-hidden="true"></div>
+<script src="js/site.js?v=4"></script>
+<script>
+{
+const {$,$$,esc,arrow,RM}=KA;
+const hero=(bg,crumbs,title,sub)=>`<section class="ph"><div class="bg" style="background-image:url('${bg}')"></div><div class="frame" aria-hidden="true"></div><div class="wrap in"><div class="crumb">${crumbs.map(([t,h])=>h?`<a href="${h}">${esc(t)}</a><span aria-hidden="true">/</span>`:`<span>${esc(t)}</span>`).join('')}</div><h1 class="split"${title.length>48?' style="font-size:clamp(30px,3.6vw,54px)"':''}>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:''}</div></section>`;
+const S={en:{c:["Home"],t:"The firm",s:"An Egyptian law firm founded in 1939 as a pioneer in international business law.",il:"About us",ih:"More than 80 years of international business law in Cairo.",b1:"Selected matters",b2:"Download company profile",rl:"Recognition",rh:"Ranked by The Legal 500",nl:"Networks",nh:"International law firm networks",today:"Today",
+net:[["gpsa","German Professional Services Alliance of independent law, audit and consulting firms serving internationally active companies."],["cbbl","Cross Border Business Lawyers, a worldwide network of 60 independent law firms on five continents, headquartered in Baden-Baden."],["mideast-law","A one-stop shop of veteran international and Middle Eastern lawyers across the MENA region."]],langs:["Arabic","English","German","Spanish","French"]},
+de:{c:["Startseite"],t:"Die Kanzlei",s:"Eine ägyptische Anwaltskanzlei, 1939 als Pionierkanzlei für internationales Wirtschaftsrecht gegründet.",il:"Über uns",ih:"Seit über 80 Jahren internationales Wirtschaftsrecht in Kairo.",b1:"Ausgewählte Referenzen",b2:"Firmenprofil herunterladen",rl:"Auszeichnungen",rh:"Bewertet von The Legal 500",nl:"Netzwerke",nh:"Netzwerke internationaler Anwaltskanzleien",today:"Heute",
+net:[["gpsa","German Professional Services Alliance unabhängiger Kanzleien, Prüfungs- und Beratungsgesellschaften für international tätige Unternehmen."],["cbbl","Cross Border Business Lawyers, ein weltweites Netzwerk von mehr als 60 unabhängigen Kanzleien auf fünf Kontinenten mit Sitz in Baden-Baden."],["mideast-law","Ein One-Stop-Shop international erfahrener Anwälte für die gesamte MENA-Region."]],langs:["Arabisch","Englisch","Deutsch","Spanisch","Französisch"]}};
+let ro=null;
+function render(L){
+ const s=S[L],d=KA.data.about[L],u=KA.U[L];
+ $('#hero').innerHTML=hero('walk/04-landing.webp',[[u.home,'index.html'],[u.about]],s.t,s.s);KA.split($('.split'));
+ for(const k of['il','ih','b1','b2','rl','rh','nl','nh'])$('#'+k).textContent=s[k];
+ $('#ip').textContent=d.paras[0].split('. ').slice(0,2).join('. ')+'.';
+ const ps=d.paras.map((p,i)=>{const m=p.match(/\b(19|20)\d\d\b/);return[i===d.paras.length-1?s.today:(m?m[0]:''),p]});
+ $('#chaps').innerHTML=ps.map(([y,p],i)=>`<article class="chap" data-i="${i}" data-rv><div class="yr">${esc(y)}</div><p>${esc(p)}</p></article>`).join('');
+ $('#rail').innerHTML=ps.map(([y],i)=>`<b data-i="${i}">${esc(y)}</b>`).join('');
+ if(ro)ro.disconnect();
+ if('IntersectionObserver' in window){ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('#rail b').forEach(b=>b.classList.toggle('on',b.dataset.i===e.target.dataset.i))}}),{rootMargin:'-45% 0px -50% 0px'});$$('#chaps .chap').forEach(c=>ro.observe(c))}
+ $('#slides').innerHTML=d.rankings.map(r=>`<div class="slide"><h3>${esc(r.title)}</h3><blockquote>${esc(r.text)}</blockquote></div>`).join('');
+ $('#dots').innerHTML=d.rankings.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+ $('#cards').innerHTML=s.net.map(([n,t],i)=>`<div class="card" data-rv="${i}"><img src="img/${n}.webp" alt="${n.toUpperCase().replace('-',' ')}"><p>${esc(t)}</p></div>`).join('');
+ const lw=s.langs.map(x=>`<span>${esc(x)}</span>`).join('');$('#lg').innerHTML=lw;$('#lg2').innerHTML=lw;
+}
+KA.on(render);
+const sl=$('#slides');let si=0;
+const go=i=>{const n=sl.children.length;si=(i+n)%n;sl.scrollTo({left:sl.clientWidth*si,behavior:RM?'auto':'smooth'})};
+$('#prev').addEventListener('click',()=>go(si-1));$('#next').addEventListener('click',()=>go(si+1));
+sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(si+1);if(e.key==='ArrowLeft')go(si-1)});
+sl.addEventListener('scroll',()=>{si=Math.round(sl.scrollLeft/sl.clientWidth);$$('#dots i').forEach((d,j)=>d.classList.toggle('on',j===si))},{passive:true});
+if(!RM)setInterval(()=>{if(document.visibilityState==='visible'&&!sl.matches(':hover'))go(si+1)},7000);
+const pic=$('#pic');if('IntersectionObserver' in window&&!RM){const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){pic.classList.add('in');o.disconnect()}});o.observe(pic)}else pic.classList.add('in');
+}
+</script>
+
+</body>
+</html>
