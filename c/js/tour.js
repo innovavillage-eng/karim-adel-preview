@@ -30,7 +30,7 @@ const SC=[
  {k:'gate',r:[.23,.34],z:[1,1.25],f:[.5,.56]},
  {k:'elevator-open',r:[.34,.44],z:[1,1.9],f:[.625,.62]},
  {k:'elevator-open',r:[.44,.66],z:[1.9,2.05],f:[.625,.62],ride:1},
- {k:'door',r:[.66,.77],z:[1,1.15],f:[.42,.5]},
+ {k:'door-tall',r:[.66,.77],z:[1.22,1],f:[.385,.55],sx:.5},
  {k:'reception',r:[.77,.88],z:[1,1.08],f:[.55,.5]},
  {k:'boardroom-deep',r:[.88,1],z:[1.12,1],f:[.5,.5],sx:.55}];
 
@@ -51,7 +51,7 @@ function photo(s,p,al){
  const iw=img.naturalWidth,ih=img.naturalHeight,z=s.z[0]+(s.z[1]-s.z[0])*ease(p);
  const sc=Math.max(W/iw,H/ih)*z,dw=iw*sc,dh=ih*sc;
  const sx=mob()?W*.5:W*(s.sx||.6),sy=mob()?H*.38:H*.5;
- const x=clamp(sx-s.f[0]*dw,W-dw,0),y=clamp(sy-s.f[1]*dh,H-dh,0);
+ const fx=(mob()&&s.fm)?s.fm[0]+(s.fm[1]-s.fm[0])*ease(p):s.f[0];const x=clamp(sx-fx*dw,W-dw,0),y=clamp(sy-s.f[1]*dh,H-dh,0);
  cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.globalAlpha=al;cx.drawImage(img,x,y,dw,dh);cx.globalAlpha=1;
 }
 function bars(k,al){ /* the lift's iron gate slides shut from both sides */
