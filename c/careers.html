@@ -61,7 +61,7 @@ de:{t:"Werden Sie Teil unseres Teams",s:"Wir bieten eine realistische Perspektiv
 let s;
 function render(L){
  s=S[L];const u=KA.U[L],c=KA.data.careers[L];
- $('#hero').innerHTML=hero('walk/staff-office.webp',[[u.home,'index.html'],[u.att,'attorneys.html'],[u.car]],s.t,s.s);KA.split($('.split'));
+ $('#hero').innerHTML=hero('walk/team-room.webp',[[u.home,'index.html'],[u.att,'attorneys.html'],[u.car]],s.t,s.s);KA.split($('.split'));
  $('#qs').innerHTML=c.intro.map(q=>`<p>${esc(q)}</p>`).join('');
  $('#jobs').innerHTML=c.jobs.map((j,i)=>`<article class="job" data-rv="${i}"><h3>${esc(j.title)}</h3><p>${esc(j.text)}</p><a class="btn" href="#apply" data-pos="${esc(j.title)}">${esc(s.ap)}</a></article>`).join('');
  for(const k of['fl','fh'])$('#'+k).textContent=s[k];
