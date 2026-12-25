@@ -94,7 +94,7 @@
 @media(max-width:860px){.nw{grid-template-columns:minmax(0,1fr)}}
 .ctr{text-align:center;margin-top:44px}
 
-.tour{position:relative;height:1000vh;background:#0b0f17;--ink:#fff;--muted:rgba(236,232,224,.86);--line:rgba(255,255,255,.5)}
+.tour{position:relative;height:920vh;background:#0b0f17;--ink:#fff;--muted:rgba(236,232,224,.86);--line:rgba(255,255,255,.5)}
 .tour .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .tour canvas{position:absolute;inset:0;width:100%;height:100%}
 .tour .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,10,18,.78) 0%,rgba(6,10,18,.45) 34%,rgba(6,10,18,0) 62%),linear-gradient(0deg,rgba(6,10,18,.55) 0%,rgba(6,10,18,0) 30%)}
@@ -119,19 +119,25 @@
 .tcap.tl{background:rgba(8,7,6,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:26px 30px 24px;text-shadow:none}
 .tl .dial{width:min(360px,64vw);display:block;margin:0 0 6px}
 .tl .dial .arc{stroke:rgba(255,255,255,.85);stroke-width:2.5}
-.tl .dial .ticks line{stroke:rgba(255,255,255,.85);stroke-width:2.5}.tl .dial .ticks text{fill:rgba(255,255,255,.8);font:600 15px 'Barlow Condensed',sans-serif;text-anchor:middle}
+.tl .dial .ticks line{stroke:rgba(255,255,255,.85);stroke-width:2.5}.tl .dial .ticks text{fill:rgba(255,255,255,.8);font:600 30px 'Barlow Condensed',sans-serif;text-anchor:middle}
 .tl .dial .ticks text.on{fill:#fff}
 .tl .dial .needle{stroke:#fff;stroke-width:4;stroke-linecap:round}.tl .dial .hub{fill:#fff}
 .tl .yr{font:600 clamp(64px,min(8vw,13vh),140px)/1 'Crimson Pro',serif;color:#fff;margin:4px 0 14px}
-.tl .sub{min-height:3em}.tl .k{margin:22px 0 0}
+.tl .k{margin:0 0 14px}
+.rail{position:absolute;right:18px;top:50%;transform:translateY(-50%);display:grid;justify-items:end;background:rgba(6,10,18,.5);border-radius:4px;padding:8px 12px}
+.rail button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:30px;font:500 14px/1 Barlow,sans-serif;color:rgba(255,255,255,.72);transition:color .3s}
+.rail i{width:14px;height:1px;background:currentColor;transition:width .3s}
+.rail button:hover,.rail button[aria-current]{color:#fff}.rail button[aria-current]{font-weight:600}.rail button[aria-current] i{width:28px;height:2px}
+.rail button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .tbar{position:absolute;left:clamp(28px,6vw,110px);bottom:26px;width:160px;height:2px;background:var(--line);opacity:.6}
 .tbar i{display:block;height:100%;width:0;background:#fff}
 .tnote{position:absolute;right:24px;top:24px;margin:0;font:500 12px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);opacity:.85}
 /* the bar at the top covers the page below 1041px, so the tour starts under it */
+@media(min-width:1041px){.tcap .ttl{white-space:nowrap}}
 @media(max-width:1040px){.tour .stage{top:var(--hd);height:calc(100vh - var(--hd));height:calc(100svh - var(--hd))}}
 /* phones and upright tablets: the photo on top, the words on their own panel below it */
 @media(max-width:1040px) and (orientation:portrait){
- .tour{height:800vh;--pan:240px}
+ .tour{height:740vh;--pan:240px}
  .tour canvas{height:calc(100% - var(--pan))}
  .tour .shade{top:auto;bottom:var(--pan);height:72px;background:linear-gradient(0deg,#0b0f17 0%,rgba(11,15,23,0) 100%)}
  .tcap,.tcap.low{left:22px;right:22px;width:auto;top:calc(100% - var(--pan) + 14px);bottom:auto;transform:none;text-shadow:none}
@@ -141,7 +147,7 @@
  .tcap .hint{margin-top:18px}
  .tcap .acts,.tcap.low .acts{margin-top:16px;gap:10px;justify-content:flex-start}
  .tcap .acts .btn{flex:1 1 auto;justify-content:center;min-height:46px;padding:0 12px;font-size:14px;white-space:nowrap}
- .tbar{left:0;right:0;width:auto;bottom:var(--pan);opacity:1;background:rgba(255,255,255,.18)}
+ .tour .rail{left:0;right:0;top:auto;bottom:var(--pan)}
 }
 @media(max-width:1040px) and (orientation:portrait) and (min-width:700px){.tour{--pan:330px}.tcap,.tcap.low{left:48px;right:48px}.tcap .acts .btn{flex:0 0 auto;padding:0 26px}}
 @media(max-width:420px) and (orientation:portrait){.tcap .acts,.tcap.low .acts{gap:8px}.tcap .acts .btn{font-size:13px;padding:0 8px}}
@@ -150,7 +156,7 @@
 @media(max-height:620px) and (max-width:1040px) and (orientation:portrait){.tour{--pan:228px}.tcap .hint{margin-top:12px}.tcap .hint i{height:30px}.tcap .acts,.tcap.low .acts{margin-top:12px}.tcap .ttl,.tcap.low .ttl{font-size:30px;margin-bottom:6px}.tcap .sub,.tcap.low .sub{font-size:16px}}
 /* a phone held sideways: words on the left, photo on the right */
 @media(max-width:1040px) and (max-height:500px) and (orientation:landscape){
- .tour{height:900vh;--col:43%}
+ .tour{height:830vh;--col:43%}
  .tour canvas{left:var(--col);width:calc(100% - var(--col))}
  .tour .shade{left:var(--col);right:auto;width:70px;background:linear-gradient(90deg,#0b0f17 0%,rgba(11,15,23,0) 100%)}
  .tcap,.tcap.low{left:22px;width:calc(var(--col) - 34px);top:24px;bottom:auto;transform:none;text-shadow:none}
@@ -160,7 +166,7 @@
  .tcap .hint{margin-top:16px}.tcap .hint i{height:30px}
  .tcap .acts,.tcap.low .acts{margin-top:12px;gap:8px;justify-content:flex-start}
  .tcap .acts .btn{min-height:44px;padding:0 14px;font-size:13px;white-space:nowrap}
- .tbar{left:22px;bottom:12px;width:calc(var(--col) - 44px)}
+ .tour .rail{left:22px;top:auto;bottom:14px;width:calc(var(--col) - 44px)}
  .ctag{display:none}
 }
 @media(max-width:1040px) and (max-height:380px) and (orientation:landscape){.tcap,.tcap.low{top:14px}.tcap .acts .btn{padding:0 10px;font-size:12.5px}.tcap .acts,.tcap.low .acts{gap:6px}.tcap .ttl,.tcap.low .ttl{font-size:28px}}
@@ -168,10 +174,14 @@
 @media(max-width:1040px) and (orientation:portrait),(max-width:1040px) and (max-height:500px){
  .tcap.tl{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:0 22px;background:none;border:0;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none}
  .tl .k{order:-1;grid-column:1/-1;display:block;margin:0 0 10px}
- .tl .dial{width:132px;margin:0;overflow:visible}.tl .dial .ticks text{display:none}
+ .tl .dial{width:132px;margin:0;overflow:visible}
  .tl .dial .arc,.tl .dial .ticks line{stroke-width:4}.tl .dial .needle{stroke-width:6}
  .tl .yr{font-size:64px;line-height:.9;margin:0}
- .tl .sub{grid-column:1/-1;margin-top:14px;min-height:4.2em}
+ .tl .sub{grid-column:1/-1;margin-top:14px}
+ .tbar{display:none}
+ .rail{right:auto;transform:none;background:none;border-radius:0;padding:0;display:flex;gap:4px;pointer-events:none}
+ .rail button{flex:1;min-height:0;height:3px;background:rgba(255,255,255,.22);transition:background .3s}.rail button span,.rail button i{display:none}
+ .rail button.past{background:rgba(255,255,255,.6)}.rail button[aria-current]{background:#fff}
  .tnote{top:10px;right:10px;font-size:12px;letter-spacing:.04em;text-transform:none;background:rgba(6,10,18,.55);padding:5px 8px;border-radius:4px;opacity:1}
 }
 @media (prefers-reduced-motion:reduce){.tcap .hint i::after{animation:none}}
@@ -198,13 +208,14 @@
 <canvas id="tc" aria-hidden="true"></canvas>
 <div class="shade" aria-hidden="true"></div>
 <div class="tcap" data-s="0"><p class="k" data-tt="k0"></p><h1 class="ttl" data-tt="t0"></h1><p class="sub" data-tt="s0"></p><p class="hint"><i aria-hidden="true"></i><span data-tt="hint"></span></p></div>
-<div class="tcap" data-s="1"><p class="k" data-tt="k1"></p><h2 class="ttl" data-tt="t1"></h2><p class="sub" data-tt="s1"></p></div>
-<div class="tcap" data-s="2"><p class="k" data-tt="k2"></p><h2 class="ttl" data-tt="t2"></h2><p class="sub" data-tt="s2"></p></div>
-<div class="tcap" data-s="3"><p class="k" data-tt="k3"></p><h2 class="ttl" data-tt="t3"></h2><p class="sub" data-tt="s3"></p></div>
-<div class="tcap tl" data-s="4"><svg class="dial" viewBox="0 0 320 190" aria-hidden="true"><path class="arc" d="M30 170 A130 130 0 0 1 290 170" fill="none"/><g class="ticks"></g><line class="needle" x1="160" y1="170" x2="160" y2="60"/><circle class="hub" cx="160" cy="170" r="7"/></svg><div class="yr" id="yr">1939</div><p class="sub" id="ytx"></p><p class="k" data-tt="k4"></p></div>
-<div class="tcap low" data-s="5"><p class="k" data-tt="k5"></p><h2 class="ttl" data-tt="t5"></h2><p class="sub" data-tt="s5"></p></div>
-<div class="tcap" data-s="6"><p class="k" data-tt="k6"></p><h2 class="ttl" data-tt="t6"></h2><p class="sub" data-tt="s6"></p></div>
-<div class="tcap low" data-s="7"><p class="k" data-tt="k7"></p><h2 class="ttl" data-tt="t7"></h2><p class="sub" data-tt="s7"></p><div class="acts"><a class="btn" href="contact.html" data-tt="b1"></a><a class="btn ghost" href="expertise.html" data-tt="b2"></a></div></div>
+<div class="tcap" data-s="1"><p class="k" data-place="1"></p><h2 class="ttl" data-place="1"></h2><p class="sub" data-tt="s1"></p></div>
+<div class="tcap" data-s="2"><p class="k" data-place="2"></p><h2 class="ttl" data-place="2"></h2><p class="sub" data-tt="s2"></p></div>
+<div class="tcap" data-s="3"><p class="k" data-place="3"></p><h2 class="ttl" data-place="3"></h2><p class="sub" data-tt="s3"></p></div>
+<div class="tcap tl" data-s="4"><p class="k" data-place="3"></p><svg class="dial" viewBox="0 0 320 190" aria-hidden="true"><path class="arc" d="M30 170 A130 130 0 0 1 290 170" fill="none"/><g class="ticks"></g><line class="needle" x1="160" y1="170" x2="160" y2="98"/><circle class="hub" cx="160" cy="170" r="7"/></svg><div class="yr" id="yr">G</div><p class="sub" id="ytx"></p></div>
+<div class="tcap low" data-s="5"><p class="k" data-place="4"></p><h2 class="ttl" data-place="4"></h2><p class="sub" data-tt="s5"></p></div>
+<div class="tcap" data-s="6"><p class="k" data-place="5"></p><h2 class="ttl" data-place="5"></h2><p class="sub" data-tt="s6"></p></div>
+<div class="tcap low" data-s="7"><p class="k" data-place="6"></p><h2 class="ttl" data-place="6"></h2><p class="sub" data-tt="s7"></p><div class="acts"><a class="btn" href="contact.html" data-tt="b1"></a><a class="btn ghost" href="expertise.html" data-tt="b2"></a></div></div>
+<nav class="rail" id="rail"></nav>
 <div class="tbar" aria-hidden="true"><i id="tbar"></i></div>
 <p class="tnote" data-tt="note"></p>
 </div>
@@ -280,6 +291,6 @@ addEventListener('scroll',count,{passive:true});
 KA.on(render);
 }
 </script>
-<script src="js/tour.js?v=10"></script>
+<script src="js/tour.js?v=11"></script>
 </body>
 </html>

@@ -1,41 +1,43 @@
 /* Homepage office tour: scroll through edited photos of the real office */
 {
 const {$,$$,RM}=KA;
+/* the seven places of the walk, in order; k is filled with "Scene n of 7" */
 const TT={
-en:{k0:"Cairo · 41 Abdel Khalek Sarwat Street",t0:"Since 1939",s0:"An office in the heart of Cairo for more than eight decades.",hint:"Scroll to enter",
-k1:"The building",t1:"Downtown Cairo",s1:"A historic building near the Old Opera Square.",
-k2:"The entrance",t2:"Number 41",s2:"Every visit begins at a classic downtown doorway.",
-k3:"The lift",t3:"Up to the second floor",s3:"The original Art Deco lift, restored.",
-k4:"The lift rises through the years",
-k5:"Second floor",t5:"Today",s5:"Karim Adel Law Office.",
-k6:"Reception",t6:"Welcome",s6:"Clients from Egypt and abroad, served in five languages.",
-k7:"The boardroom",t7:"Where it is decided",s7:"Disputes are prepared, contracts negotiated and deals closed here.",b1:"Book a consultation",b2:"Our expertise",
+en:{scene:(n,t)=>`Scene ${n} of ${t}`,places:["The street","The building","The entrance","The elevator","Second floor","Reception","The boardroom"],rail:"Places in the walk",
+k0:"41 Abdel Khalek Sarwat Street, Cairo",t0:"Since 1939",s0:"An office in the heart of Cairo for more than eight decades.",hint:"Scroll to enter",
+s1:"A historic downtown address near the Old Opera Square.",
+s2:"Number 41, a classic downtown doorway.",
+s3:"Up to the second floor.",
+s5:"Welcome to Karim Adel.",
+s6:"Where every mandate begins.",
+s7:"Disputes are prepared, contracts negotiated and deals closed here.",b1:"Book a consultation",b2:"Our expertise",
 note:"Prototype · photos of the office, edited",
-y:[[1939,"Dr. Saba Habashi founds the office as a pioneer in international business law."],[1947,"The first Egyptian, and the first from the Middle East, to pass the New York Bar Exam."],[1961,"His partner Adel Kamel takes over and steers the office through the socialist era."],[1974,"The first investment incentive law. Egypt opens again."],[2000,"Karim Adel Kamel takes the lead after training in Paris and New York."],[2015,"Dr. Christian Ule, a German attorney admitted in Frankfurt since 1995, joins the office."]]},
-de:{k0:"Kairo · 41 Abdel Khalek Sarwat Straße",t0:"Seit 1939",s0:"Eine Kanzlei im Herzen Kairos seit mehr als acht Jahrzehnten.",hint:"Scrollen Sie hinein",
-k1:"Das Gebäude",t1:"Downtown Kairo",s1:"Ein historisches Gebäude nahe dem alten Opernplatz.",
-k2:"Der Eingang",t2:"Hausnummer 41",s2:"Jeder Besuch beginnt an einem klassischen Eingang in Downtown Kairo.",
-k3:"Der Aufzug",t3:"In den zweiten Stock",s3:"Der originale Art-déco-Aufzug, restauriert.",
-k4:"Der Aufzug fährt durch die Jahre",
-k5:"Zweiter Stock",t5:"Heute",s5:"Kanzlei Karim Adel.",
-k6:"Empfang",t6:"Willkommen",s6:"Mandanten aus Ägypten und dem Ausland, betreut in fünf Sprachen.",
-k7:"Der Besprechungsraum",t7:"Hier wird entschieden",s7:"Hier werden Streitigkeiten vorbereitet, Verträge verhandelt und Transaktionen abgeschlossen.",b1:"Beratung vereinbaren",b2:"Unsere Expertise",
+fl:[["G","Ground floor"],["1","First floor"],["2","Second floor"]]},
+de:{scene:(n,t)=>`Szene ${n} von ${t}`,places:["Die Straße","Das Gebäude","Der Eingang","Der Aufzug","Zweiter Stock","Empfang","Konferenzraum"],rail:"Orte des Rundgangs",
+k0:"41 Abdel Khalek Sarwat Straße, Kairo",t0:"Seit 1939",s0:"Eine Kanzlei im Herzen Kairos seit mehr als acht Jahrzehnten.",hint:"Scrollen Sie hinein",
+s1:"Eine historische Adresse in der Innenstadt nahe dem Alten Opernplatz.",
+s2:"Hausnummer 41, ein klassischer Eingang in der Innenstadt.",
+s3:"Hinauf in den zweiten Stock.",
+s5:"Willkommen bei Karim Adel.",
+s6:"Wo jedes Mandat beginnt.",
+s7:"Hier werden Streitigkeiten vorbereitet, Verträge verhandelt und Transaktionen abgeschlossen.",b1:"Beratung vereinbaren",b2:"Unsere Expertise",
 note:"Prototyp · bearbeitete Fotos der Kanzlei",
-y:[[1939,"Dr. Saba Habashi gründet die Kanzlei als Pionier des internationalen Wirtschaftsrechts."],[1947,"Als erster Jurist aus Ägypten und dem Nahen Osten besteht er das New Yorker Anwaltsexamen."],[1961,"Sein Partner Adel Kamel übernimmt die Leitung und führt die Kanzlei durch die sozialistische Ära."],[1974,"Das erste Investitionsförderungsgesetz. Ägypten öffnet sich wieder."],[2000,"Karim Adel Kamel übernimmt die Leitung nach Stationen in Paris und New York."],[2015,"Dr. Christian Ule, seit 1995 in Frankfurt zugelassener deutscher Rechtsanwalt, tritt der Kanzlei bei."]]}};
+fl:[["E","Erdgeschoss"],["1","Erster Stock"],["2","Zweiter Stock"]]}};
+const PLACE=[0,1,2,3,3,4,5,6]; /* scene in the list below -> place in the walk */
 
 /* scenes: photo, scroll range, zoom from and to, focal point in the photo */
 const SC=[
- {k:'building-wide',r:[0,.12],z:[1,1.55],f:[.515,.78],m:{z:[1,1.5],f:[.515,.72]}},
- {k:'facade',r:[.12,.23],z:[1,1.3],f:[.5,.72],m:{z:[1,1.4],f:[.5,.85]}},
- {k:'gate',r:[.23,.34],z:[1,1.25],f:[.5,.56],m:{z:[1,1.1],f:[.56,.45]}},
- {k:'elevator-open',r:[.34,.44],z:[1,1.9],f:[.625,.62],m:{z:[1,1.9],f:[.625,.6]}},
- {k:'elevator-open',r:[.44,.66],z:[1.9,2.05],f:[.625,.62],ride:1,m:{z:[1.9,2.05],f:[.625,.6]}},
- {k:'door-tall',r:[.66,.77],z:[1.22,1],f:[.385,.55],sx:.5,m:{w:[.52,.68],f:[.535,.55]}},
- {k:'reception',r:[.77,.88],z:[1,1.08],f:[.55,.5],m:{z:[1.04,1],f:[.4,.5],pan:.16}},
- {k:'boardroom-deep',r:[.88,1],z:[1.12,1],f:[.5,.5],sx:.55,m:{z:[1.18,1],f:[.5,.55]}}];
+ {k:'building-wide',r:[0,.13],z:[1,1.55],f:[.515,.78],m:{z:[1,1.5],f:[.515,.72]}},
+ {k:'facade',r:[.13,.25],z:[1,1.3],f:[.5,.72],m:{z:[1,1.4],f:[.5,.85]}},
+ {k:'gate',r:[.25,.37],z:[1,1.25],f:[.5,.56],m:{z:[1,1.1],f:[.56,.45]}},
+ {k:'elevator-open',r:[.37,.48],z:[1,1.9],f:[.625,.62],m:{z:[1,1.9],f:[.625,.6]}},
+ {k:'elevator-open',r:[.48,.62],z:[1.9,2.05],f:[.625,.62],ride:1,m:{z:[1.9,2.05],f:[.625,.6]}},
+ {k:'door-tall',r:[.62,.74],z:[1.22,1],f:[.385,.55],sx:.46,m:{w:[.52,.68],f:[.535,.55]}},
+ {k:'reception',r:[.74,.86],z:[1,1.08],f:[.55,.5],m:{z:[1.04,1],f:[.4,.5],pan:.16}},
+ {k:'boardroom-deep',r:[.86,1],z:[1.12,1],f:[.5,.5],sx:.55,m:{z:[1.18,1],f:[.5,.55]}}];
 /* m: framing for phones, where the photo sits above the text. w is the share of the photo's width that stays in view, pan slides sideways */
 
-let t=0,tc=0,need=true,L='en',yi=-1;
+let t=0,tc=0,need=true,L='en',yi=-1,pi=-1;
 const tour=$('#tour'),cv=$('#tc'),cx=cv.getContext('2d'),caps=$$('.tcap'),bar=$('#tbar');
 const IM={};
 [...new Set(SC.map(s=>s.k))].forEach(k=>{const i=new Image();i.decoding='async';i.onload=()=>{need=true};i.src='tour/'+k+'.webp';IM[k]=i});
@@ -75,13 +77,19 @@ function frame(v){
  caps.forEach(c=>{const i=+c.dataset.s;let o=0;
   if(i===s){o=mob()?(s===0?1:clamp(p/.08,0,1))*(s===SC.length-1?1:clamp((1-p)/.08,0,1)):s===0?clamp((.78-p)/.16,0,1):s===SC.length-1?clamp(p/.1,0,1):clamp(p/.1,0,1)*clamp((.78-p)/.12,0,1)}
   c.style.opacity=o;c.classList.toggle('on',o>.5);c.style.transform=(mob()||c.classList.contains('low'))?`translateY(${(1-o)*14}px)`:`translateY(calc(-50% + ${(1-o)*14}px))`});
- if(SC[s].ride){const yp=clamp((p-.08)/.8,0,1);const Y=TT[L].y;const k=Math.min(Y.length-1,Math.floor(yp*Y.length));
-  $('.needle').setAttribute('transform',`rotate(${-70+140*yp} 160 170)`);
-  if(k!==yi){yi=k;$('#yr').textContent=Y[k][0];$('#ytx').textContent=Y[k][1];$$('.ticks text').forEach((e,j)=>e.classList.toggle('on',j===k))}}
+ if(SC[s].ride){const yp=clamp((p-.16)/.62,0,1),F=TT[L].fl,k=Math.round(yp*(F.length-1));
+  $('.needle').setAttribute('transform',`rotate(${-62+124*yp} 160 170)`);
+  if(k!==yi){yi=k;$('#yr').textContent=F[k][0];$('#ytx').textContent=F[k][1];$$('.ticks text').forEach((e,j)=>e.classList.toggle('on',j===k))}}
+ if(PLACE[s]!==pi){pi=PLACE[s];$$('#rail button').forEach((b,j)=>{b.classList.toggle('past',j<pi);if(j===pi)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})}
  bar.style.width=(v*100)+'%';
 }
-function ticks(){const g=$('.ticks');const Y=TT[L].y;g.innerHTML=Y.map((y,i)=>{const a=(-70+140*(i/(Y.length-1)))*Math.PI/180;const x1=160+Math.sin(a)*130,y1=170-Math.cos(a)*130,x2=160+Math.sin(a)*114,y2=170-Math.cos(a)*114,tx=160+Math.sin(a)*152,ty=170-Math.cos(a)*152+5;return`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><text x="${tx}" y="${ty}">${y[0]}</text>`}).join('')}
+function ticks(){const g=$('.ticks'),F=TT[L].fl;g.innerHTML=F.map((y,i)=>{const a=(-62+124*(i/(F.length-1)))*Math.PI/180,q=(r)=>[160+Math.sin(a)*r,170-Math.cos(a)*r],[x1,y1]=q(130),[x2,y2]=q(116),[tx,ty]=q(94);return`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><text x="${tx}" y="${ty+10}">${y[0]}</text>`}).join('')}
+function places(){const P=TT[L].places,r=$('#rail');r.setAttribute('aria-label',TT[L].rail);
+ r.innerHTML=P.map(p=>`<button type="button"><span>${p}</span><i aria-hidden="true"></i></button>`).join('');
+ $$('button',r).forEach((b,j)=>b.addEventListener('click',()=>{const [a,z]=SC[PLACE.indexOf(j)].r,st=$('#stage'),top=parseFloat(getComputedStyle(st).top)||0,v=j?a+(z-a)*.3:0;
+  scrollTo({top:tour.getBoundingClientRect().top+scrollY-top+v*(tour.offsetHeight-st.offsetHeight),behavior:RM?'auto':'smooth'})}));
+ $$('[data-place]').forEach(e=>{const n=+e.dataset.place;e.textContent=e.classList.contains('k')?TT[L].scene(n+1,P.length):P[n]});pi=-1}
 function loop(){t=prog();const d=t-tc;if(Math.abs(d)>.0004||need){tc=RM?t:tc+d*.14;frame(tc);need=false}requestAnimationFrame(loop)}
-function lang(l){L=l in TT?l:'en';$$('[data-tt]').forEach(e=>{const v=TT[L][e.dataset.tt];if(typeof v==='string')e.textContent=v});ticks();yi=-1;need=true}
+function lang(l){L=l in TT?l:'en';$$('[data-tt]').forEach(e=>{const v=TT[L][e.dataset.tt];if(typeof v==='string')e.textContent=v});ticks();places();yi=-1;need=true}
 KA.on(lang);size();requestAnimationFrame(loop);
 }
