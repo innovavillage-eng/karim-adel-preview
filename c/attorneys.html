@@ -52,7 +52,7 @@ de:{t:"Rechtsanwälte",tl:"Unser Team",th:"Qualifizierte und erfahrene Rechtsanw
 let f='all';
 function render(L){
  const s=S[L],d=KA.data,u=KA.U[L];
- $('#hero').innerHTML=hero('walk/06-attorneys.webp',[[u.home,'index.html'],[u.att]],s.t,d.intros[L].att);KA.split($('.split'));
+ $('#hero').innerHTML=hero('walk/partner-office.webp',[[u.home,'index.html'],[u.att]],s.t,d.intros[L].att);KA.split($('.split'));
  {const t=d.intros[L].att,k=t.search(/\. (?=[A-ZÄÖÜ])/)+1||t.length;$('#hero p').innerHTML=esc(t.slice(0,k))+`<span class="no-m">${esc(t.slice(k))}</span>`;$('#more').textContent=t.slice(k).trim()}
  $('#tl').textContent=s.tl;$('#th').textContent=s.th;
  $('#flt').innerHTML=[['all',s.all],['p',s.g.p],['c',s.g.c],['a',s.g.a]].map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${k===f}">${esc(t)}</button>`).join('');

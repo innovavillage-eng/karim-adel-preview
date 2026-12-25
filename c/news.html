@@ -39,7 +39,7 @@ const S={en:{t:"News",s:"Legal commentary and updates from our attorneys.",nn:"T
 const fmt=(d,L)=>new Date(d+'T12:00:00').toLocaleDateString(L==='de'?'de-DE':'en-GB',{day:'numeric',month:'long',year:'numeric'});
 function render(L){
  const s=S[L],u=KA.U[L],n=KA.data.news[L];
- $('#hero').innerHTML=hero('walk/08-managing.webp',[[u.home,'index.html'],[u.news]],s.t,s.s);KA.split($('.split'));
+ $('#hero').innerHTML=hero('walk/chairman-office.webp',[[u.home,'index.html'],[u.news]],s.t,s.s);KA.split($('.split'));
  $('#ng').innerHTML=n.map((a,i)=>`<a class="nc" href="article.html#${a.slug}" data-rv="${i%3}"><div class="im"><img src="img/news/${a.slug.slice(0,40)}.webp" alt="" loading="lazy"></div><div class="tx"><time datetime="${a.date}">${esc(fmt(a.date,L))}</time><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p></div></a>`).join('');
  $('#nn').textContent=s.nn;
 }
