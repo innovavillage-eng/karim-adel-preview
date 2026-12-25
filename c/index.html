@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Karim Adel website concept C</title>
-<meta name="claude:search" content="A white and navy homepage concept for an Egyptian international business law firm with a fixed side menu: picture slider, practice areas around a partner portrait, about, key figures, Legal 500 rankings, attorneys, selected matters and news. English or German.">
+<title>Karim Adel website concept C with the office tour</title>
+<meta name="claude:search" content="A white and navy homepage concept for an Egyptian international business law firm that opens on a full screen night photo of its historic Cairo building. Scrolling walks the visitor through edited photos of the real office, from the street door and lift to reception and the boardroom, then continues to practice areas, attorneys, rankings and news. English or German.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="tour/building-wide.webp">
 <link rel="stylesheet" href="css/site.css?v=4">
 <style>
 .hs{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#0b1424;color:#fff}
@@ -76,7 +77,7 @@
 .at p{margin:10px 0 0;font-size:16px;color:var(--mute);line-height:1.45}
 @media(max-width:900px){.at{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mx{position:relative;color:#fff;overflow:hidden}
-.mx .bg{position:absolute;inset:0;background:url('walk/09-boardroom.webp') center/cover}.mx .bg::after{content:"";position:absolute;inset:0;background:rgba(6,16,34,.76)}
+.mx .bg{position:absolute;inset:0;background:url('tour/boardroom-deep.webp') center/cover}.mx .bg::after{content:"";position:absolute;inset:0;background:rgba(6,16,34,.76)}
 .mx .wrap{position:relative}.mx h2{color:#fff}.mx .lbl{color:#c8d3e3}
 .mg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid rgba(255,255,255,.25)}
 .mg3 a{padding:32px 28px;border-right:1px solid rgba(255,255,255,.25);text-decoration:none;display:flex;flex-direction:column;gap:10px;min-height:250px;transition:background .4s}
@@ -92,18 +93,73 @@
 .nw time{font:600 14px Barlow,sans-serif;text-transform:uppercase;color:var(--blue)}.nw h3{font-size:clamp(28px,3vw,40px);margin:10px 0 14px}
 @media(max-width:860px){.nw{grid-template-columns:minmax(0,1fr)}}
 .ctr{text-align:center;margin-top:44px}
+
+.tour{position:relative;height:1000vh;background:#0b0f17;--ink:#fff;--muted:rgba(236,232,224,.86);--line:rgba(255,255,255,.5)}
+.tour .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.tour canvas{position:absolute;inset:0;width:100%;height:100%}
+.tour .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,10,18,.78) 0%,rgba(6,10,18,.45) 34%,rgba(6,10,18,0) 62%),linear-gradient(0deg,rgba(6,10,18,.55) 0%,rgba(6,10,18,0) 30%)}
+.tcap{position:absolute;left:clamp(28px,6vw,110px);top:50%;transform:translateY(-50%);width:min(42%,600px);color:var(--ink);opacity:0;pointer-events:none;will-change:opacity,transform;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.tcap.on{pointer-events:auto}
+.tcap.low{top:auto;bottom:56px;transform:none;width:min(40%,520px)}
+.tcap.low .ttl{font-size:clamp(34px,min(4.4vw,7vh),68px);margin-bottom:12px}
+.tcap.low .sub{font-size:clamp(16px,1.2vw,20px)}
+.tcap.low .acts{margin-top:18px}
+.tcap .acts .btn{margin:0}
+.tcap .k{font:600 clamp(13px,1.1vw,16px)/1.4 'Barlow Condensed',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.tcap .ttl{font:500 clamp(48px,min(7vw,11vh),124px)/.98 'Crimson Pro',serif;color:var(--ink);margin:0 0 22px;text-transform:none;letter-spacing:0;overflow-wrap:normal;word-break:normal;hyphens:none}
+.tcap .sub{font:italic 400 clamp(19px,1.6vw,26px)/1.45 'Crimson Pro',serif;color:var(--muted);margin:0;max-width:30ch}
+.tcap .hint{margin-top:38px;display:flex;align-items:center;gap:14px;font:600 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.tcap .hint i{position:relative;width:1px;height:44px;background:rgba(255,255,255,.3);overflow:hidden}
+.tcap .hint i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:#fff;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{to{top:100%}}
+.tcap .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.tour .btn{border-radius:4px;background:#fff;color:#002D61;border-color:#fff;text-shadow:none}
+.tour .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.tcap.tl{background:rgba(8,7,6,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:26px 30px 24px;text-shadow:none}
+.tl .dial{width:min(360px,64vw);display:block;margin:0 0 6px}
+.tl .dial .arc{stroke:rgba(255,255,255,.85);stroke-width:2.5}
+.tl .dial .ticks line{stroke:rgba(255,255,255,.85);stroke-width:2.5}.tl .dial .ticks text{fill:rgba(255,255,255,.8);font:600 15px 'Barlow Condensed',sans-serif;text-anchor:middle}
+.tl .dial .ticks text.on{fill:#fff}
+.tl .dial .needle{stroke:#fff;stroke-width:4;stroke-linecap:round}.tl .dial .hub{fill:#fff}
+.tl .yr{font:600 clamp(64px,min(8vw,13vh),140px)/1 'Crimson Pro',serif;color:#fff;margin:4px 0 14px}
+.tl .sub{min-height:3em}.tl .k{margin:22px 0 0}
+.tbar{position:absolute;left:clamp(28px,6vw,110px);bottom:26px;width:160px;height:2px;background:var(--line);opacity:.6}
+.tbar i{display:block;height:100%;width:0;background:#fff}
+.tnote{position:absolute;right:24px;top:24px;margin:0;font:500 12px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);opacity:.85}
+@media(max-width:760px){
+ .tour{height:800vh}
+ .tour .shade{background:linear-gradient(0deg,rgba(6,10,18,.9) 0%,rgba(6,10,18,.6) 38%,rgba(6,10,18,0) 66%)}
+ .tcap{left:22px;right:22px;width:auto;top:auto;bottom:64px;transform:none}
+ .tcap .ttl{font-size:clamp(40px,12vw,64px)}
+ .tcap .sub{font-size:18px}
+ .tl .dial{width:200px}.tl .yr{font-size:56px;margin:0 0 6px}.tl .k{display:none}
+ .tnote{right:12px;top:12px;font-size:10px}
+ .tbar{display:none}
+}
+@media (prefers-reduced-motion:reduce){.tcap .hint i::after{animation:none}}
 </style>
 </head>
 <body data-page="home">
 <div class="curtain" aria-hidden="true"><img src="img/logo.webp" alt=""></div>
 <div id="hdr"></div>
 <main id="main">
-<section class="hs" aria-roledescription="carousel" aria-label="Introduction">
-<div class="sl on"><i style="background-image:url('walk/01-facade.webp')"></i></div><div class="sl"><i style="background-image:url('img/about-firm.webp')"></i></div><div class="sl"><i style="background-image:url('walk/09-boardroom.webp')"></i></div>
-<div class="tx"><div><div class="mark" aria-hidden="true">1939</div><h1 class="split" data-t="h1">International business law from the heart of Cairo.</h1><p class="cats" data-t="cats"></p><div class="acts"><a class="btn white" href="expertise.html" data-t="b1">Our expertise</a><a class="btn light" href="contact.html" data-t="b2">Contact us</a></div></div></div>
-<div class="dots" id="dots"><button type="button" aria-label="Slide 1" aria-current="true"></button><button type="button" aria-label="Slide 2" aria-current="false"></button><button type="button" aria-label="Slide 3" aria-current="false"></button></div>
-<p class="cap" data-t="img">Concept images</p>
+<section id="tour" class="tour" aria-label="A walk into the office">
+<div class="stage" id="stage">
+<canvas id="tc" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+<div class="tcap" data-s="0"><p class="k" data-tt="k0"></p><h1 class="ttl" data-tt="t0"></h1><p class="sub" data-tt="s0"></p><p class="hint"><i aria-hidden="true"></i><span data-tt="hint"></span></p></div>
+<div class="tcap" data-s="1"><p class="k" data-tt="k1"></p><h2 class="ttl" data-tt="t1"></h2><p class="sub" data-tt="s1"></p></div>
+<div class="tcap" data-s="2"><p class="k" data-tt="k2"></p><h2 class="ttl" data-tt="t2"></h2><p class="sub" data-tt="s2"></p></div>
+<div class="tcap" data-s="3"><p class="k" data-tt="k3"></p><h2 class="ttl" data-tt="t3"></h2><p class="sub" data-tt="s3"></p></div>
+<div class="tcap tl" data-s="4"><svg class="dial" viewBox="0 0 320 190" aria-hidden="true"><path class="arc" d="M30 170 A130 130 0 0 1 290 170" fill="none"/><g class="ticks"></g><line class="needle" x1="160" y1="170" x2="160" y2="60"/><circle class="hub" cx="160" cy="170" r="7"/></svg><div class="yr" id="yr">1939</div><p class="sub" id="ytx"></p><p class="k" data-tt="k4"></p></div>
+<div class="tcap" data-s="5"><p class="k" data-tt="k5"></p><h2 class="ttl" data-tt="t5"></h2><p class="sub" data-tt="s5"></p></div>
+<div class="tcap" data-s="6"><p class="k" data-tt="k6"></p><h2 class="ttl" data-tt="t6"></h2><p class="sub" data-tt="s6"></p></div>
+<div class="tcap low" data-s="7"><p class="k" data-tt="k7"></p><h2 class="ttl" data-tt="t7"></h2><p class="sub" data-tt="s7"></p><div class="acts"><a class="btn" href="contact.html" data-tt="b1"></a><a class="btn ghost" href="expertise.html" data-tt="b2"></a></div></div>
+<div class="tbar" aria-hidden="true"><i id="tbar"></i></div>
+<p class="tnote" data-tt="note"></p>
+</div>
 </section>
+
 <section class="sec"><div class="wrap"><div class="sh"><p class="lbl" data-t="pol">What we do</p><h2 class="h2" data-rv data-t="poh">Practice overview</h2><div class="dv" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/></svg></div><p class="in" data-t="pop"></p></div>
 <div class="po"><ul class="l" id="pl"></ul><div class="pic" data-rv><img src="img/att/karim-adel-kamel.webp" alt="Karim Adel Kamel, managing partner"></div><ul class="r" id="pr"></ul></div></div></section>
 <section class="sec ab"><div class="wrap abg"><div class="ims" id="ims"><div><img src="img/about-firm.webp" alt="The office sign at the entrance"></div><div><img src="img/partners.webp" alt="Two partners reviewing documents"></div></div>
@@ -141,7 +197,7 @@ let rq=0;
 function render(L){
  const d=T[L],D=KA.data;
  $$('[data-t]').forEach(e=>{const v=d[e.dataset.t];if(v!=null&&typeof v==='string')e.textContent=v});
- KA.split($('.split'));
+ {const sp=$('.split');if(sp)KA.split(sp);}
  const pa=D.expertise[L].filter(e=>/Practice|Rechts/.test(e.type[0]));
  const want=L==='en'?['arbitration','corporate','foreign-direct','real-estate','commercial-law','employment']:['schied','gesellschaft','auslaend','immobilien','handels','arbeits'];
  let six=want.map(w=>pa.find(e=>e.slug.includes(w))).filter(Boolean);
@@ -163,11 +219,6 @@ function render(L){
  counted=false;count();
 }
 function showQ(){const r=KA.data.about[KA.lang].rankings[rq];$$('#who button').forEach((b,i)=>b.setAttribute('aria-pressed',i===rq));$('#rq').textContent=r.text;$('#ra').textContent=r.title}
-/* slider */
-const S=$$('.hs .sl'),D=$$('#dots button');let si=0,tm=0;
-const go=i=>{si=(i+S.length)%S.length;S.forEach((s,j)=>s.classList.toggle('on',j===si));D.forEach((d,j)=>d.setAttribute('aria-current',j===si))};
-D.forEach((d,i)=>d.addEventListener('click',()=>{go(i);clearInterval(tm);tm=RM?0:setInterval(()=>go(si+1),6500)}));
-if(!RM)tm=setInterval(()=>{if(document.visibilityState==='visible')go(si+1)},6500);
 if(!RM)setInterval(()=>{if(document.visibilityState==='visible'&&!$('.rk').matches(':hover')){rq=(rq+1)%4;$('#rq').style.opacity=0;setTimeout(()=>{showQ();$('#rq').style.opacity=1},400)}},8000);
 let counted=false;
 function count(){if(counted||RM)return;const f=$('#cn');if(!f)return;const r=f.getBoundingClientRect();if(r.top<innerHeight*.9&&r.bottom>0){counted=true;$$('#cn b').forEach(b=>{const n=+b.dataset.n,s=b.dataset.s||'',t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-k,3);b.textContent=Math.round(n*e)+s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}}
@@ -176,5 +227,6 @@ addEventListener('scroll',count,{passive:true});
 KA.on(render);
 }
 </script>
+<script src="js/tour.js?v=6"></script>
 </body>
 </html>
