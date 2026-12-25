@@ -25,33 +25,36 @@ y:[[1939,"Dr. Saba Habashi gründet die Kanzlei als Pionier des internationalen 
 
 /* scenes: photo, scroll range, zoom from and to, focal point in the photo */
 const SC=[
- {k:'building-wide',r:[0,.12],z:[1,1.55],f:[.515,.78]},
- {k:'facade',r:[.12,.23],z:[1,1.3],f:[.5,.72]},
- {k:'gate',r:[.23,.34],z:[1,1.25],f:[.5,.56]},
- {k:'elevator-open',r:[.34,.44],z:[1,1.9],f:[.625,.62]},
- {k:'elevator-open',r:[.44,.66],z:[1.9,2.05],f:[.625,.62],ride:1},
- {k:'door-tall',r:[.66,.77],z:[1.22,1],f:[.385,.55],sx:.5},
- {k:'reception',r:[.77,.88],z:[1,1.08],f:[.55,.5]},
- {k:'boardroom-deep',r:[.88,1],z:[1.12,1],f:[.5,.5],sx:.55}];
+ {k:'building-wide',r:[0,.12],z:[1,1.55],f:[.515,.78],m:{z:[1,1.5],f:[.515,.72]}},
+ {k:'facade',r:[.12,.23],z:[1,1.3],f:[.5,.72],m:{z:[1,1.4],f:[.5,.85]}},
+ {k:'gate',r:[.23,.34],z:[1,1.25],f:[.5,.56],m:{z:[1,1.1],f:[.56,.45]}},
+ {k:'elevator-open',r:[.34,.44],z:[1,1.9],f:[.625,.62],m:{z:[1,1.9],f:[.625,.6]}},
+ {k:'elevator-open',r:[.44,.66],z:[1.9,2.05],f:[.625,.62],ride:1,m:{z:[1.9,2.05],f:[.625,.6]}},
+ {k:'door-tall',r:[.66,.77],z:[1.22,1],f:[.385,.55],sx:.5,m:{w:[.52,.68],f:[.535,.55]}},
+ {k:'reception',r:[.77,.88],z:[1,1.08],f:[.55,.5],m:{z:[1.04,1],f:[.4,.5],pan:.16}},
+ {k:'boardroom-deep',r:[.88,1],z:[1.12,1],f:[.5,.5],sx:.55,m:{z:[1.18,1],f:[.5,.55]}}];
+/* m: framing for phones, where the photo sits above the text. w is the share of the photo's width that stays in view, pan slides sideways */
 
 let t=0,tc=0,need=true,L='en',yi=-1;
 const tour=$('#tour'),cv=$('#tc'),cx=cv.getContext('2d'),caps=$$('.tcap'),bar=$('#tbar');
 const IM={};
 [...new Set(SC.map(s=>s.k))].forEach(k=>{const i=new Image();i.decoding='async';i.onload=()=>{need=true};i.src='tour/'+k+'.webp';IM[k]=i});
 let W=0,H=0,DPR=1;
-function size(){DPR=Math.min(devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?1.5:2);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);need=true}
-addEventListener('resize',()=>{const r=cv.getBoundingClientRect();if(Math.abs(r.width-W)>2||Math.abs(r.height-H)>120)size()});
-const mob=()=>W<760;
+function size(){DPR=Math.min(devicePixelRatio||1,matchMedia('(pointer:coarse)').matches&&!mob()?1.5:2);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);need=true}
+addEventListener('resize',()=>{const r=cv.getBoundingClientRect();if(Math.abs(r.width-W)>2||Math.abs(r.height-H)>2)size()});
+const MQ=matchMedia('(max-width:1040px) and (orientation:portrait),(max-width:1040px) and (max-height:500px)');
+const mob=()=>MQ.matches;
 const ease=v=>v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* photo covers the screen, zoomed around its focal point, never leaving a gap */
 function photo(s,p,al){
  const img=IM[s.k];if(!img||!img.complete||!img.naturalWidth||al<=0)return;
- const iw=img.naturalWidth,ih=img.naturalHeight,z=s.z[0]+(s.z[1]-s.z[0])*ease(p);
- const sc=Math.max(W/iw,H/ih)*z,dw=iw*sc,dh=ih*sc;
- const sx=mob()?W*.5:W*(s.sx||.6),sy=mob()?H*.38:H*.5;
- const fx=(mob()&&s.fm)?s.fm[0]+(s.fm[1]-s.fm[0])*ease(p):s.f[0];const x=clamp(sx-fx*dw,W-dw,0),y=clamp(sy-s.f[1]*dh,H-dh,0);
+ const m=mob()&&s.m,e=ease(p),mix=a=>a[0]+(a[1]-a[0])*e;
+ const iw=img.naturalWidth,ih=img.naturalHeight,cover=Math.max(W/iw,H/ih);
+ const sc=m&&m.w?Math.max(cover,W/(iw*mix(m.w))):cover*mix(m?m.z:s.z),dw=iw*sc,dh=ih*sc;
+ const f=m?m.f:s.f,sx=m?W*.5:W*(s.sx||.6),fx=f[0]+(m&&m.pan?m.pan*e:0);
+ const x=clamp(sx-fx*dw,W-dw,0),y=clamp(H*.5-f[1]*dh,H-dh,0);
  cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.globalAlpha=al;cx.drawImage(img,x,y,dw,dh);cx.globalAlpha=1;
 }
 function bars(k,al){ /* the lift's iron gate slides shut from both sides */
@@ -61,7 +64,7 @@ function bars(k,al){ /* the lift's iron gate slides shut from both sides */
   cx.fillStyle='rgba(196,160,96,.55)';cx.fillRect(x+Math.max(3,W*.006)-1,0,1,H)}
  cx.fillStyle='rgba(12,10,8,.92)';cx.fillRect(0,H*.07,W,Math.max(3,H*.008));cx.fillRect(0,H*.93,W,Math.max(3,H*.008));
  cx.restore()}
-function prog(){const r=tour.getBoundingClientRect();const span=tour.offsetHeight-innerHeight;return clamp(-r.top/span,0,1)}
+function prog(){const st=$('#stage'),top=parseFloat(getComputedStyle(st).top)||0;return clamp((top-tour.getBoundingClientRect().top)/(tour.offsetHeight-st.offsetHeight),0,1)}
 function sceneAt(v){for(let i=0;i<SC.length;i++)if(v<SC[i].r[1]||i===SC.length-1)return i;return SC.length-1}
 function frame(v){
  cx.setTransform(DPR,0,0,DPR,0,0);cx.fillStyle='#0b0f17';cx.fillRect(0,0,W,H);
@@ -70,7 +73,7 @@ function frame(v){
  else photo(SC[s],p,1);
  if(SC[s].ride){const g=clamp(p/.14,0,1)*(1-clamp((p-.8)/.14,0,1));bars(ease(g),1);cx.fillStyle=`rgba(8,6,4,${.25*g})`;cx.fillRect(0,0,W,H)}
  caps.forEach(c=>{const i=+c.dataset.s;let o=0;
-  if(i===s){o=s===0?clamp((.78-p)/.16,0,1):s===SC.length-1?clamp(p/.1,0,1):clamp(p/.1,0,1)*clamp((.78-p)/.12,0,1)}
+  if(i===s){o=mob()?(s===0?1:clamp(p/.08,0,1))*(s===SC.length-1?1:clamp((1-p)/.08,0,1)):s===0?clamp((.78-p)/.16,0,1):s===SC.length-1?clamp(p/.1,0,1):clamp(p/.1,0,1)*clamp((.78-p)/.12,0,1)}
   c.style.opacity=o;c.classList.toggle('on',o>.5);c.style.transform=(mob()||c.classList.contains('low'))?`translateY(${(1-o)*14}px)`:`translateY(calc(-50% + ${(1-o)*14}px))`});
  if(SC[s].ride){const yp=clamp((p-.08)/.8,0,1);const Y=TT[L].y;const k=Math.min(Y.length-1,Math.floor(yp*Y.length));
   $('.needle').setAttribute('transform',`rotate(${-70+140*yp} 160 170)`);

@@ -20,14 +20,14 @@ function chrome(){
 <div class="sb-foot"><div class="lang" role="group" aria-label="${esc(u.lang)}"><button type="button" data-l="en" aria-pressed="${L==='en'}">EN</button><button type="button" data-l="de" aria-pressed="${L==='de'}">DE</button></div><p>+20 2 2391 4344<br>karim@karimadel.com.eg</p><small>${esc(u.copy)}</small></div>
 <button class="menu-btn" type="button" aria-label="${esc(u.menu)}" aria-expanded="false" aria-controls="drawer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button></aside>
 <div class="drawer" id="drawer" aria-label="Menu"><button class="x" type="button" aria-label="${esc(u.close)}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><a href="index.html">${esc(u.home)}</a>${NAV.map(([k,h])=>`<a href="${h}">${esc(u[k])}</a>`).join('')}<a href="contact.html">${esc(u.con)}</a><div class="lang" role="group" aria-label="${esc(u.lang)}" style="margin-top:24px;align-self:flex-start"><button type="button" data-l="en" aria-pressed="${L==='en'}">EN</button><button type="button" data-l="de" aria-pressed="${L==='de'}">DE</button></div></div>`;
- $('#ftr').innerHTML=`<footer class="ft"><div class="wrap"><img src="img/logo.webp" alt="Karim Adel" class="flogo"><p class="fl">${esc(u.addr)}<br>+20 2 2391 4344 · karim@karimadel.com.eg</p><nav aria-label="${esc(u.pages)}">${NAV.map(([k,h])=>`<a href="${h}">${esc(u[k])}</a>`).join('')}<a href="contact.html">${esc(u.con)}</a></nav><p class="cp">${esc(u.copy)}</p></div><button type="button" class="totop" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></footer>`;
+ $('#ftr').innerHTML=`<footer class="ft"><div class="wrap"><img src="img/logo.webp" alt="Karim Adel" class="flogo"><p class="fl">${esc(u.addr)}<br>+20 2 2391 4344 <span class="dot">· </span><span class="ml">karim@karimadel.com.eg</span></p><nav aria-label="${esc(u.pages)}">${NAV.map(([k,h])=>`<a href="${h}">${esc(u[k])}</a>`).join('')}<a href="contact.html">${esc(u.con)}</a></nav><p class="cp">${esc(u.copy)}</p></div><button type="button" class="totop" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></footer>`;
  $('.totop').addEventListener('click',()=>scrollTo({top:0,behavior:RM?'auto':'smooth'}));
  $('#ctag').textContent=u.tag;
  $$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
  const dr=$('#drawer'),mb=$('.menu-btn');
- mb.addEventListener('click',()=>{dr.classList.add('open');mb.setAttribute('aria-expanded','true');$('.x',dr).focus()});
- $('.x',dr).addEventListener('click',()=>{dr.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.focus()});
- document.documentElement.lang=L;
+ mb.addEventListener('click',()=>{dr.classList.add('open');document.documentElement.style.overflow='hidden';mb.setAttribute('aria-expanded','true');$('.x',dr).focus()});
+ $('.x',dr).addEventListener('click',()=>{dr.classList.remove('open');document.documentElement.style.overflow='';mb.setAttribute('aria-expanded','false');mb.focus()});
+ document.documentElement.lang=L;document.documentElement.style.overflow='';
 }
 function setLang(l){
  if(l===L)return;L=l;try{localStorage.setItem('ka-lang',l)}catch(e){}
@@ -62,7 +62,7 @@ document.addEventListener('click',e=>{
  if(samePage){if(h.includes('#')){e.preventDefault();location.hash=h.split('#')[1]}return}
  if(RM)return;e.preventDefault();document.body.classList.add('leaving');setTimeout(()=>{location.href=h},420);
 });
-addEventListener('pageshow',e=>{if(e.persisted)document.body.classList.remove('leaving')});
+addEventListener('pageshow',e=>{if(e.persisted){document.body.classList.remove('leaving');const x=$('.drawer.open .x');if(x)x.click()}});
 
 chrome();
 fetch('data/content.json?v=3').then(r=>r.json()).then(d=>{KA.data=d;KA.subs.forEach(f=>f(L));reveal();requestAnimationFrame(()=>document.body.classList.add('ready'))}).catch(()=>{document.body.classList.add('ready')});

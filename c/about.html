@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=4">
+<link rel="stylesheet" href="css/site.css?v=5">
 <style>
 .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:70px;align-items:center}
 .pic{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:4/3;clip-path:inset(100% 0 0 0);transition:clip-path 1.6s cubic-bezier(.65,0,.2,1)}
@@ -46,6 +46,7 @@
 @keyframes mq{to{transform:translateX(-100%)}}
 .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
 @media(max-width:860px){.intro,.story,.qwrap{grid-template-columns:minmax(0,1fr)}.rail{display:none}.cards{grid-template-columns:minmax(0,1fr)}.qwrap>img{justify-self:start;width:100px}}
+@media(max-width:860px){.intro{gap:36px}.qwrap{gap:30px;margin-top:30px}.chap{padding:26px 0 34px}.card{padding:26px 24px}.cards{margin-top:30px}}
 </style>
 </head>
 <body data-page="about">
@@ -67,11 +68,11 @@
 <div id="ftr"></div>
 <div class="ctag" id="ctag"></div>
 <div id="cur" aria-hidden="true"></div>
-<script src="js/site.js?v=4"></script>
+<script src="js/site.js?v=5"></script>
 <script>
 {
 const {$,$$,esc,arrow,RM}=KA;
-const hero=(bg,crumbs,title,sub)=>`<section class="ph"><div class="bg" style="background-image:url('${bg}')"></div><div class="frame" aria-hidden="true"></div><div class="wrap in"><div class="crumb">${crumbs.map(([t,h])=>h?`<a href="${h}">${esc(t)}</a><span aria-hidden="true">/</span>`:`<span>${esc(t)}</span>`).join('')}</div><h1 class="split"${title.length>48?' style="font-size:clamp(30px,3.6vw,54px)"':''}>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:''}</div></section>`;
+const hero=(bg,crumbs,title,sub)=>`<section class="ph"><div class="bg" style="background-image:url('${bg}')"></div><div class="frame" aria-hidden="true"></div><div class="wrap in"><div class="crumb">${crumbs.map(([t,h])=>h?`<a href="${h}">${esc(t)}</a>`:`<span>${esc(t)}</span>`).join('<span aria-hidden="true">/</span>')}</div><h1 class="split"${title.length>48?' style="font-size:clamp(30px,3.6vw,54px)"':''}>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:''}</div></section>`;
 const S={en:{c:["Home"],t:"The firm",s:"An Egyptian law firm founded in 1939 as a pioneer in international business law.",il:"About us",ih:"More than 80 years of international business law in Cairo.",b1:"Selected matters",b2:"Download company profile",rl:"Recognition",rh:"Ranked by The Legal 500",nl:"Networks",nh:"International law firm networks",today:"Today",
 net:[["gpsa","German Professional Services Alliance of independent law, audit and consulting firms serving internationally active companies."],["cbbl","Cross Border Business Lawyers, a worldwide network of 60 independent law firms on five continents, headquartered in Baden-Baden."],["mideast-law","A one-stop shop of veteran international and Middle Eastern lawyers across the MENA region."]],langs:["Arabic","English","German","Spanish","French"]},
 de:{c:["Startseite"],t:"Die Kanzlei",s:"Eine ägyptische Anwaltskanzlei, 1939 als Pionierkanzlei für internationales Wirtschaftsrecht gegründet.",il:"Über uns",ih:"Seit über 80 Jahren internationales Wirtschaftsrecht in Kairo.",b1:"Ausgewählte Referenzen",b2:"Firmenprofil herunterladen",rl:"Auszeichnungen",rh:"Bewertet von The Legal 500",nl:"Netzwerke",nh:"Netzwerke internationaler Anwaltskanzleien",today:"Heute",

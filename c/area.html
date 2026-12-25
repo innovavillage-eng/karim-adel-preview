@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=4">
+<link rel="stylesheet" href="css/site.css?v=5">
 <style>
 .ad{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:80px}
 .ad .prose{font-size:18px}
@@ -22,6 +22,7 @@ aside .row{font-size:21px;padding:14px 2px}
 .pnx{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:60px;padding-top:26px;flex-wrap:wrap}
 .pnx a{text-decoration:none;font:500 24px "Barlow Condensed",sans-serif;color:var(--navy)}.pnx small{display:block;color:var(--mute);font:400 14px Barlow,sans-serif}
 @media(max-width:860px){.ad{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+@media(max-width:860px){.ad{gap:48px}.pnx{margin-top:36px}}
 </style>
 </head>
 <body data-page="exp">
@@ -34,11 +35,11 @@ aside .row{font-size:21px;padding:14px 2px}
 <div id="ftr"></div>
 <div class="ctag" id="ctag"></div>
 <div id="cur" aria-hidden="true"></div>
-<script src="js/site.js?v=4"></script>
+<script src="js/site.js?v=5"></script>
 <script>
 {
 const {$,$$,esc,arrow,RM}=KA;
-const hero=(bg,crumbs,title,sub)=>`<section class="ph"><div class="bg" style="background-image:url('${bg}')"></div><div class="frame" aria-hidden="true"></div><div class="wrap in"><div class="crumb">${crumbs.map(([t,h])=>h?`<a href="${h}">${esc(t)}</a><span aria-hidden="true">/</span>`:`<span>${esc(t)}</span>`).join('')}</div><h1 class="split"${title.length>48?' style="font-size:clamp(30px,3.6vw,54px)"':''}>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:''}</div></section>`;
+const hero=(bg,crumbs,title,sub)=>`<section class="ph"><div class="bg" style="background-image:url('${bg}')"></div><div class="frame" aria-hidden="true"></div><div class="wrap in"><div class="crumb">${crumbs.map(([t,h])=>h?`<a href="${h}">${esc(t)}</a>`:`<span>${esc(t)}</span>`).join('<span aria-hidden="true">/</span>')}</div><h1 class="split"${title.length>48?' style="font-size:clamp(30px,3.6vw,54px)"':''}>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:''}</div></section>`;
 const S={en:{oh:"More in this area",bh:"Discuss your matter with our attorneys.",bb:"Contact us",p:"Previous",n:"Next"},de:{oh:"Mehr in diesem Bereich",bh:"Besprechen Sie Ihr Anliegen mit unseren Anwälten.",bb:"Kontakt",p:"Zurück",n:"Weiter"}};
 function render(L){
  const s=S[L],u=KA.U[L],ex=KA.data.expertise[L];
