@@ -124,10 +124,10 @@
 .tl .dial .needle{stroke:#fff;stroke-width:4;stroke-linecap:round}.tl .dial .hub{fill:#fff}
 .tl .yr{font:600 clamp(64px,min(8vw,13vh),140px)/1 'Crimson Pro',serif;color:#fff;margin:4px 0 14px}
 .tl .k{margin:0 0 14px}
-.rail{position:absolute;right:18px;top:50%;transform:translateY(-50%);display:grid;justify-items:end;background:rgba(6,10,18,.5);border-radius:4px;padding:8px 12px}
-.rail button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:30px;font:500 14px/1 Barlow,sans-serif;color:rgba(255,255,255,.72);transition:color .3s}
-.rail i{width:14px;height:1px;background:currentColor;transition:width .3s}
-.rail button:hover,.rail button[aria-current]{color:#fff}.rail button[aria-current]{font-weight:600}.rail button[aria-current] i{width:28px;height:2px}
+.rail{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:grid;justify-items:end;background:rgba(6,10,18,.8);border-radius:4px;padding:12px}
+.rail button{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:34px;font:500 15px/1 Barlow,sans-serif;color:rgba(255,255,255,.86);transition:color .3s}
+.rail i{width:16px;height:2px;background:currentColor;opacity:0;transition:opacity .3s}
+.rail button:hover,.rail button[aria-current]{color:#fff}.rail button[aria-current]{font-weight:600}.rail button[aria-current] i{opacity:1}
 .rail button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .tbar{position:absolute;left:clamp(28px,6vw,110px);bottom:26px;width:160px;height:2px;background:var(--line);opacity:.6}
 .tbar i{display:block;height:100%;width:0;background:#fff}
@@ -137,27 +137,32 @@
 @media(max-width:1040px){.tour .stage{top:var(--hd);height:calc(100vh - var(--hd));height:calc(100svh - var(--hd))}}
 /* phones and upright tablets: the photo on top, the words on their own panel below it */
 @media(max-width:1040px) and (orientation:portrait){
- .tour{height:740vh;--pan:240px}
+ .tour{height:740vh;--pan:296px}
  .tour canvas{height:calc(100% - var(--pan))}
  .tour .shade{top:auto;bottom:var(--pan);height:72px;background:linear-gradient(0deg,#0b0f17 0%,rgba(11,15,23,0) 100%)}
  .tcap,.tcap.low{left:22px;right:22px;width:auto;top:calc(100% - var(--pan) + 14px);bottom:auto;transform:none;text-shadow:none}
  .tcap .k{font-size:13px;letter-spacing:.16em;margin:0 0 8px}
- .tcap .ttl,.tcap.low .ttl{font-size:clamp(30px,9.2vw,60px);line-height:1.04;margin:0 0 10px}
+ .tcap .ttl,.tcap.low .ttl{font-size:clamp(28px,8vw,60px);line-height:1.04;margin:0 0 10px}
  .tcap .sub,.tcap.low .sub{font-size:18px;line-height:1.4;max-width:44ch}
  .tcap .hint{margin-top:18px}
  .tcap .acts,.tcap.low .acts{margin-top:16px;gap:10px;justify-content:flex-start}
  .tcap .acts .btn{flex:1 1 auto;justify-content:center;min-height:46px;padding:0 12px;font-size:14px;white-space:nowrap}
- .tour .rail{left:0;right:0;top:auto;bottom:var(--pan)}
+ .tour .rail{right:22px;top:calc(100% - var(--pan) + 14px);transform:none;background:none;border-radius:0;border-left:1px solid rgba(255,255,255,.2);padding:0 0 0 10px}
+ .tour .rail button{min-height:32px;font-size:14px;gap:6px}.tour .rail i{width:10px}
+ .tour .tcap,.tour .tcap.low{right:154px}
+ .tour .tcap .acts .btn{flex:1 1 100%;min-height:42px}
+ .tour .tcap .acts{margin-top:10px;gap:8px}
+ .tour .tcap .sub{font-size:16px;line-height:1.36}
 }
-@media(max-width:1040px) and (orientation:portrait) and (min-width:700px){.tour{--pan:330px}.tcap,.tcap.low{left:48px;right:48px}.tcap .acts .btn{flex:0 0 auto;padding:0 26px}}
+@media(max-width:1040px) and (orientation:portrait) and (min-width:700px){.tour{--pan:330px}.tour .tcap,.tour .tcap.low{left:48px;right:240px}.tour .rail{right:48px}.tour .rail button{font-size:17px;min-height:38px}.tour .tcap .acts .btn{flex:0 0 auto;padding:0 26px}}
 @media(max-width:420px) and (orientation:portrait){.tcap .acts,.tcap.low .acts{gap:8px}.tcap .acts .btn{font-size:13px;padding:0 8px}}
 @media(max-width:360px) and (orientation:portrait){.tcap .sub,.tcap.low .sub{font-size:17px}}
-@media(max-width:350px) and (orientation:portrait){.tour{--pan:276px!important}.tcap .acts .btn{min-height:44px}.tl .yr{font-size:52px!important}}
-@media(max-height:620px) and (max-width:1040px) and (orientation:portrait){.tour{--pan:228px}.tcap .hint{margin-top:12px}.tcap .hint i{height:30px}.tcap .acts,.tcap.low .acts{margin-top:12px}.tcap .ttl,.tcap.low .ttl{font-size:30px;margin-bottom:6px}.tcap .sub,.tcap.low .sub{font-size:16px}}
+@media(max-width:350px) and (orientation:portrait){.tour{--pan:272px!important}.tour .rail{right:14px;padding-left:9px}.tour .rail button{font-size:13px}.tour .tcap,.tour .tcap.low{left:16px;right:138px}.tour .tcap .ttl,.tour .tcap.low .ttl{font-size:23px}.tl .yr{font-size:48px!important}.tour .tcap[data-s="7"] .sub{display:none}}
+@media(max-height:620px) and (max-width:1040px) and (orientation:portrait){.tour{--pan:272px}.tcap .hint{margin-top:12px}.tcap .hint i{height:30px}.tcap .acts,.tcap.low .acts{margin-top:12px}.tcap .ttl,.tcap.low .ttl{font-size:30px;margin-bottom:6px}.tcap .sub,.tcap.low .sub{font-size:16px}}
 /* a phone held sideways: words on the left, photo on the right */
 @media(max-width:1040px) and (max-height:500px) and (orientation:landscape){
  .tour{height:830vh;--col:43%}
- .tour canvas{left:var(--col);width:calc(100% - var(--col))}
+ .tour canvas{left:var(--col);width:calc(100% - var(--col) - 142px)}
  .tour .shade{left:var(--col);right:auto;width:70px;background:linear-gradient(90deg,#0b0f17 0%,rgba(11,15,23,0) 100%)}
  .tcap,.tcap.low{left:22px;width:calc(var(--col) - 34px);top:24px;bottom:auto;transform:none;text-shadow:none}
  .tcap .k{font-size:12px;letter-spacing:.14em;margin:0 0 8px}
@@ -166,22 +171,21 @@
  .tcap .hint{margin-top:16px}.tcap .hint i{height:30px}
  .tcap .acts,.tcap.low .acts{margin-top:12px;gap:8px;justify-content:flex-start}
  .tcap .acts .btn{min-height:44px;padding:0 14px;font-size:13px;white-space:nowrap}
- .tour .rail{left:22px;top:auto;bottom:14px;width:calc(var(--col) - 44px)}
+ .tour .rail{right:14px;top:50%;padding:0;background:none}
+ .tour .rail button{min-height:32px;font-size:14px;gap:6px}.tour .rail i{width:10px}
+ .tour .stage .tnote{right:auto;left:calc(var(--col) + 10px)}
  .ctag{display:none}
 }
 @media(max-width:1040px) and (max-height:380px) and (orientation:landscape){.tcap,.tcap.low{top:14px}.tcap .acts .btn{padding:0 10px;font-size:12.5px}.tcap .acts,.tcap.low .acts{gap:6px}.tcap .ttl,.tcap.low .ttl{font-size:28px}}
 /* the lift's years on small screens: dial beside the year, no box */
 @media(max-width:1040px) and (orientation:portrait),(max-width:1040px) and (max-height:500px){
- .tcap.tl{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:0 22px;background:none;border:0;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+ .tcap.tl{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:0 16px;background:none;border:0;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none}
  .tl .k{order:-1;grid-column:1/-1;display:block;margin:0 0 10px}
- .tl .dial{width:132px;margin:0;overflow:visible}
+ .tl .dial{width:112px;margin:0;overflow:visible}
  .tl .dial .arc,.tl .dial .ticks line{stroke-width:4}.tl .dial .needle{stroke-width:6}
  .tl .yr{font-size:64px;line-height:.9;margin:0}
  .tl .sub{grid-column:1/-1;margin-top:14px}
  .tbar{display:none}
- .rail{right:auto;transform:none;background:none;border-radius:0;padding:0;display:flex;gap:4px;pointer-events:none}
- .rail button{flex:1;min-height:0;height:3px;background:rgba(255,255,255,.22);transition:background .3s}.rail button span,.rail button i{display:none}
- .rail button.past{background:rgba(255,255,255,.6)}.rail button[aria-current]{background:#fff}
  .tnote{top:10px;right:10px;font-size:12px;letter-spacing:.04em;text-transform:none;background:rgba(6,10,18,.55);padding:5px 8px;border-radius:4px;opacity:1}
 }
 @media (prefers-reduced-motion:reduce){.tcap .hint i::after{animation:none}}
@@ -291,6 +295,6 @@ addEventListener('scroll',count,{passive:true});
 KA.on(render);
 }
 </script>
-<script src="js/tour.js?v=11"></script>
+<script src="js/tour.js?v=13"></script>
 </body>
 </html>
