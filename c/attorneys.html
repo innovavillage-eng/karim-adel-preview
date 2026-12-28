@@ -5,10 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Attorneys</title>
 <meta name="claude:search" content="The team page of an Egyptian law firm: a filterable grid of partners, counsels and associates with cut-out portraits on navy panels, each opening a profile. English or German. White and navy law firm website concept with a fixed side menu.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=5">
+<link rel="stylesheet" href="css/site.css?v=6">
 <style>
 .top{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:40px 26px}
@@ -42,7 +39,7 @@
 <div id="ftr"></div>
 <div class="ctag" id="ctag"></div>
 <div id="cur" aria-hidden="true"></div>
-<script src="js/site.js?v=5"></script>
+<script src="js/site.js?v=6"></script>
 <script>
 {
 const {$,$$,esc,arrow,RM}=KA;
@@ -56,7 +53,7 @@ function render(L){
  {const t=d.intros[L].att,k=t.search(/\. (?=[A-ZÄÖÜ])/)+1||t.length;$('#hero p').innerHTML=esc(t.slice(0,k))+`<span class="no-m">${esc(t.slice(k))}</span>`;$('#more').textContent=t.slice(k).trim()}
  $('#tl').textContent=s.tl;$('#th').textContent=s.th;
  $('#flt').innerHTML=[['all',s.all],['p',s.g.p],['c',s.g.c],['a',s.g.a]].map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${k===f}">${esc(t)}</button>`).join('');
- $('#grid').innerHTML=d.team.map((m,i)=>{const p=d.profiles[L][m.slug]||d.profiles.en[m.slug];return`<a class="pc" data-g="${m.g}" href="attorney.html#${m.slug}" data-rv="${i%4}"><span class="fr"><img src="img/att/${m.slug}.webp" alt="" ${i>7?'loading="lazy"':''}></span><span class="tx"><small>${esc(p.role)}</small><b>${esc(p.name)}${arrow}</b></span></a>`}).join('')+`<div class="pc join" data-g="join"><div><h3>${esc(s.jt)}</h3><p>${esc(s.jp)}</p><a class="btn light" href="careers.html">${esc(s.jb)}</a></div></div>`;
+ $('#grid').innerHTML=d.team.map((m,i)=>{const p=d.profiles[L][m.slug]||d.profiles.en[m.slug];return`<a class="pc" data-g="${m.g}" href="attorney.html#${m.slug}" data-rv="${i%4}"><span class="fr"><img loading="lazy" decoding="async" src="img/att/${m.slug}.webp" alt="" ${i>7?'loading="lazy"':''}></span><span class="tx"><small>${esc(p.role)}</small><b>${esc(p.name)}${arrow}</b></span></a>`}).join('')+`<div class="pc join" data-g="join"><div><h3>${esc(s.jt)}</h3><p>${esc(s.jp)}</p><a class="btn light" href="careers.html">${esc(s.jb)}</a></div></div>`;
  $$('#flt button').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;$$('#flt button').forEach(x=>x.setAttribute('aria-pressed',x===b));apply()}));
  apply();
 }

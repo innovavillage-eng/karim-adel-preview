@@ -66,5 +66,5 @@ addEventListener('pageshow',e=>{if(e.persisted){document.body.classList.remove('
 
 chrome();
 fetch('data/content.json?v=3').then(r=>r.json()).then(d=>{KA.data=d;KA.subs.forEach(f=>f(L));reveal();requestAnimationFrame(()=>document.body.classList.add('ready'))}).catch(()=>{document.body.classList.add('ready')});
-setTimeout(()=>document.body.classList.add('ready'),2500);
+setTimeout(()=>document.body.classList.add('ready'),500); /* never hold the page behind the curtain on a slow line */
 }

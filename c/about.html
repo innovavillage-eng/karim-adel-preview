@@ -5,10 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About the firm</title>
 <meta name="claude:search" content="The about page of an Egyptian international business law firm founded in 1939. Visitors read the firm history with a sticky year rail, Legal 500 rankings, networks and languages, in English or German. White and navy law firm website concept with a fixed side menu.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=5">
+<link rel="stylesheet" href="css/site.css?v=6">
 <style>
 .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:70px;align-items:center}
 .pic{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:4/3;clip-path:inset(100% 0 0 0);transition:clip-path 1.6s cubic-bezier(.65,0,.2,1)}
@@ -55,12 +52,12 @@
 <main id="main">
 <div id="hero"></div>
 <section class="sec"><div class="wrap intro">
-<div class="pic" id="pic"><img src="img/about-firm.webp" alt="The Karim Adel attorneys and counsellors at law sign at the office entrance"></div>
+<div class="pic" id="pic"><img loading="lazy" decoding="async" src="img/about-firm.webp" alt="The Karim Adel attorneys and counsellors at law sign at the office entrance"></div>
 <div><p class="lbl" id="il"></p><h2 class="h2" id="ih" data-rv></h2><p class="lead" id="ip" data-rv="1"></p><div class="cta" data-rv="2"><a class="btn solid" href="matters.html" id="b1"></a><a class="btn" href="https://karimadel.ibusinesskey.com/wp-content/uploads/2026/10/KARIM-ADEL-Firm-Profile.pdf" target="_blank" rel="noopener" id="b2"></a></div></div>
 </div></section>
 <section class="sec" style="padding-top:0"><div class="wrap story"><div class="rail" id="rail" aria-hidden="true"></div><div id="chaps"></div></div></section>
 <section class="sec rank"><div class="wrap"><p class="lbl" id="rl"></p><h2 class="h2" id="rh" data-rv></h2>
-<div class="qwrap"><img src="img/legal-500.webp" alt="The Legal 500"><div><div class="slides" id="slides" tabindex="0" aria-roledescription="carousel"></div><div class="qnav"><button type="button" id="prev" aria-label="Previous"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" id="next" aria-label="Next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><div class="dots" id="dots" aria-hidden="true"></div></div></div></div>
+<div class="qwrap"><img loading="lazy" decoding="async" src="img/legal-500.webp" alt="The Legal 500"><div><div class="slides" id="slides" tabindex="0" aria-roledescription="carousel"></div><div class="qnav"><button type="button" id="prev" aria-label="Previous"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" id="next" aria-label="Next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><div class="dots" id="dots" aria-hidden="true"></div></div></div></div>
 </div></section>
 <section class="sec"><div class="wrap"><p class="lbl" id="nl"></p><h2 class="h2" id="nh" data-rv></h2><div class="cards" id="cards"></div></div></section>
 <section class="langs" aria-label="Working languages"><div id="lg"></div><div id="lg2" aria-hidden="true"></div></section>
@@ -68,7 +65,7 @@
 <div id="ftr"></div>
 <div class="ctag" id="ctag"></div>
 <div id="cur" aria-hidden="true"></div>
-<script src="js/site.js?v=5"></script>
+<script src="js/site.js?v=6"></script>
 <script>
 {
 const {$,$$,esc,arrow,RM}=KA;
@@ -90,7 +87,7 @@ function render(L){
  if('IntersectionObserver' in window){ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('#rail b').forEach(b=>b.classList.toggle('on',b.dataset.i===e.target.dataset.i))}}),{rootMargin:'-45% 0px -50% 0px'});$$('#chaps .chap').forEach(c=>ro.observe(c))}
  $('#slides').innerHTML=d.rankings.map(r=>`<div class="slide"><h3>${esc(r.title)}</h3><blockquote>${esc(r.text)}</blockquote></div>`).join('');
  $('#dots').innerHTML=d.rankings.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
- $('#cards').innerHTML=s.net.map(([n,t],i)=>`<div class="card" data-rv="${i}"><img src="img/${n}.webp" alt="${n.toUpperCase().replace('-',' ')}"><p>${esc(t)}</p></div>`).join('');
+ $('#cards').innerHTML=s.net.map(([n,t],i)=>`<div class="card" data-rv="${i}"><img loading="lazy" decoding="async" src="img/${n}.webp" alt="${n.toUpperCase().replace('-',' ')}"><p>${esc(t)}</p></div>`).join('');
  const lw=s.langs.map(x=>`<span>${esc(x)}</span>`).join('');$('#lg').innerHTML=lw;$('#lg2').innerHTML=lw;
 }
 KA.on(render);

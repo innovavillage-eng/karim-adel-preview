@@ -1,3 +1,12 @@
+@font-face{font-family:'Barlow';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/barlow-400.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/barlow-500.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/barlow-600.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-500.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-600.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-700.woff2) format('woff2')}
+@font-face{font-family:'Crimson Pro';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/crimson-pro-400.woff2) format('woff2')}
+@font-face{font-family:'Crimson Pro';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/crimson-pro-500.woff2) format('woff2')}
+@font-face{font-family:'Crimson Pro';font-weight:400;font-style:italic;font-display:swap;src:url(fonts/crimson-pro-400i.woff2) format('woff2')}
 :root{--ivory:#fff;--paper:#F5F7FA;--stone:#E8EDF3;--navy:#002D61;--navy2:#001f45;--blue:#00428F;--ink:#1d2633;--mute:#5d6878;--line:rgba(0,45,97,.14);--sb:250px;--hd:0px;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:30px}

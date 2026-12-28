@@ -5,10 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>News</title>
 <meta name="claude:search" content="The news page of an Egyptian law firm: legal commentary articles as large picture cards with date and summary, each opening the full article. English or German.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=5">
+<link rel="stylesheet" href="css/site.css?v=6">
 <style>
 .ng{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:40px 28px}
 .nc{display:block;text-decoration:none;color:var(--ink)}
@@ -30,7 +27,7 @@
 <div id="ftr"></div>
 <div class="ctag" id="ctag"></div>
 <div id="cur" aria-hidden="true"></div>
-<script src="js/site.js?v=5"></script>
+<script src="js/site.js?v=6"></script>
 <script>
 {
 const {$,$$,esc,arrow,RM}=KA;
@@ -40,7 +37,7 @@ const fmt=(d,L)=>new Date(d+'T12:00:00').toLocaleDateString(L==='de'?'de-DE':'en
 function render(L){
  const s=S[L],u=KA.U[L],n=KA.data.news[L];
  $('#hero').innerHTML=hero('walk/chairman-office.webp',[[u.home,'index.html'],[u.news]],s.t,s.s);KA.split($('.split'));
- $('#ng').innerHTML=n.map((a,i)=>`<a class="nc" href="article.html#${a.slug}" data-rv="${i%3}"><div class="im"><img src="img/news/${a.slug.slice(0,40)}.webp" alt="" loading="lazy"></div><div class="tx"><time datetime="${a.date}">${esc(fmt(a.date,L))}</time><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p></div></a>`).join('');
+ $('#ng').innerHTML=n.map((a,i)=>`<a class="nc" href="article.html#${a.slug}" data-rv="${i%3}"><div class="im"><img loading="lazy" decoding="async" src="img/news/${a.slug.slice(0,40)}.webp" alt=""></div><div class="tx"><time datetime="${a.date}">${esc(fmt(a.date,L))}</time><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p></div></a>`).join('');
  $('#nn').textContent=s.nn;
 }
 KA.on(render);
