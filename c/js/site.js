@@ -1,9 +1,9 @@
 /* Shared chrome for every inner page: header, menu, footer, language, cursor, page transitions, reveals */
 {
 const U={
-en:{home:"Home",about:"About us",att:"Attorneys",exp:"Expertise",mat:"Matters",news:"News",car:"Careers",con:"Contact us",menu:"Open menu",close:"Close menu",talk:"Talk to our attorneys.",addrL:"Address",addr:"41 Abdel Khalek Sarwat St., Cairo, Egypt",telL:"Telephone",mailL:"Email",pages:"Pages",copy:"© 2026 Karim Adel Law Office. All rights reserved.",tag:"Concept prototype by innova village",back:"Back",more:"Read more",lang:"Language"},
-de:{home:"Startseite",about:"Über uns",att:"Rechtsanwälte",exp:"Expertise",mat:"Referenzen",news:"News",car:"Karriere",con:"Kontakt",menu:"Menü öffnen",close:"Menü schließen",talk:"Sprechen Sie mit unseren Anwälten.",addrL:"Adresse",addr:"41 Abdel Khalek Sarwat St., Kairo, Ägypten",telL:"Telefon",mailL:"E-Mail",pages:"Seiten",copy:"© 2026 Kanzlei Karim Adel. Alle Rechte vorbehalten.",tag:"Konzept-Prototyp von innova village",back:"Zurück",more:"Weiterlesen",lang:"Sprache"}};
-const NAV0=[["about","about.html"],["att","attorneys.html"],["exp","expertise.html"],["mat","matters.html"],["news","news.html"],["car","careers.html"]];
+en:{home:"Home",about:"About us",att:"Attorneys",exp:"Expertise",news:"News",car:"Careers",con:"Contact us",menu:"Open menu",close:"Close menu",talk:"Talk to our attorneys.",addrL:"Address",addr:"41 Abdel Khalek Sarwat St., Cairo, Egypt",telL:"Telephone",mailL:"Email",pages:"Pages",copy:"© 2026 Karim Adel Law Office. All rights reserved.",tag:"Concept prototype by innova village",back:"Back",more:"Read more",lang:"Language"},
+de:{home:"Startseite",about:"Über uns",att:"Rechtsanwälte",exp:"Expertise",news:"News",car:"Karriere",con:"Kontakt",menu:"Menü öffnen",close:"Menü schließen",talk:"Sprechen Sie mit unseren Anwälten.",addrL:"Adresse",addr:"41 Abdel Khalek Sarwat St., Kairo, Ägypten",telL:"Telefon",mailL:"E-Mail",pages:"Seiten",copy:"© 2026 Kanzlei Karim Adel. Alle Rechte vorbehalten.",tag:"Konzept-Prototyp von innova village",back:"Zurück",more:"Weiterlesen",lang:"Sprache"}};
+const NAV0=[["about","about.html"],["att","attorneys.html"],["exp","expertise.html"],["news","news.html"],["car","careers.html"]];
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -65,6 +65,6 @@ document.addEventListener('click',e=>{
 addEventListener('pageshow',e=>{if(e.persisted){document.body.classList.remove('leaving');const x=$('.drawer.open .x');if(x)x.click()}});
 
 chrome();
-fetch('data/content.json?v=3').then(r=>r.json()).then(d=>{KA.data=d;KA.subs.forEach(f=>f(L));reveal();requestAnimationFrame(()=>document.body.classList.add('ready'))}).catch(()=>{document.body.classList.add('ready')});
+fetch('data/content.json?v=4').then(r=>r.json()).then(d=>{KA.data=d;KA.subs.forEach(f=>f(L));reveal();requestAnimationFrame(()=>document.body.classList.add('ready'))}).catch(()=>{document.body.classList.add('ready')});
 setTimeout(()=>document.body.classList.add('ready'),500); /* never hold the page behind the curtain on a slow line */
 }
