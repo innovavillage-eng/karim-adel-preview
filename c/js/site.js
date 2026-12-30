@@ -65,6 +65,6 @@ document.addEventListener('click',e=>{
 addEventListener('pageshow',e=>{if(e.persisted){document.body.classList.remove('leaving');const x=$('.drawer.open .x');if(x)x.click()}});
 
 chrome();
-fetch('data/content.json?v=4').then(r=>r.json()).then(d=>{KA.data=d;KA.subs.forEach(f=>f(L));reveal();requestAnimationFrame(()=>document.body.classList.add('ready'))}).catch(()=>{document.body.classList.add('ready')});
+fetch('data/content.json?v=5').then(r=>r.json()).then(d=>{KA.data=d;KA.subs.forEach(f=>f(L));reveal();requestAnimationFrame(()=>document.body.classList.add('ready'))}).catch(()=>{document.body.classList.add('ready')});
 setTimeout(()=>document.body.classList.add('ready'),500); /* never hold the page behind the curtain on a slow line */
 }

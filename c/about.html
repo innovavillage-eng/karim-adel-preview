@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About the firm</title>
 <meta name="claude:search" content="The about page of an Egyptian international business law firm founded in 1939. Visitors read the firm history with a sticky year rail, Legal 500 rankings, networks and languages, in English or German. White and navy law firm website concept with a fixed side menu.">
-<link rel="stylesheet" href="css/site.css?v=6">
+<link rel="stylesheet" href="css/site.css?v=7">
 <style>
 .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:70px;align-items:center}
 .pic{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:4/3;clip-path:inset(100% 0 0 0);transition:clip-path 1.6s cubic-bezier(.65,0,.2,1)}
@@ -35,7 +35,9 @@
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
 .card{background:var(--navy);color:#fff;border-radius:4px;padding:34px;transition:transform .5s}
 .card:hover{transform:translateY(-6px)}
-.card img{height:44px;width:auto;margin-bottom:22px}
+.card{display:flex;flex-direction:column}
+.card .lg{height:150px;display:flex;align-items:center;margin-bottom:24px}
+.card .lg img{width:236px;height:auto;display:block}
 .card p{margin:0;color:#dfe7f2;font-size:16px}
 .langs{display:flex;overflow:hidden;border-block:1px solid var(--line);padding:30px 0}
 .langs div{display:flex;gap:70px;padding-right:70px;flex:none;animation:mq 30s linear infinite;font:700 clamp(44px,7vw,96px)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--navy)}
@@ -65,7 +67,7 @@
 <div id="ftr"></div>
 <div class="ctag" id="ctag"></div>
 <div id="cur" aria-hidden="true"></div>
-<script src="js/site.js?v=7"></script>
+<script src="js/site.js?v=8"></script>
 <script>
 {
 const {$,$$,esc,arrow,RM}=KA;
@@ -87,7 +89,7 @@ function render(L){
  if('IntersectionObserver' in window){ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('#rail b').forEach(b=>b.classList.toggle('on',b.dataset.i===e.target.dataset.i))}}),{rootMargin:'-45% 0px -50% 0px'});$$('#chaps .chap').forEach(c=>ro.observe(c))}
  $('#slides').innerHTML=d.rankings.map(r=>`<div class="slide"><h3>${esc(r.title)}</h3><blockquote>${esc(r.text)}</blockquote></div>`).join('');
  $('#dots').innerHTML=d.rankings.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
- $('#cards').innerHTML=s.net.map(([n,t],i)=>`<div class="card" data-rv="${i}"><img loading="lazy" decoding="async" src="img/${n}.webp" alt="${n.toUpperCase().replace('-',' ')}"><p>${esc(t)}</p></div>`).join('');
+ $('#cards').innerHTML=s.net.map(([n,t],i)=>`<div class="card" data-rv="${i}"><div class="lg"><img loading="lazy" decoding="async" src="img/${n}.webp?v=2" alt="${n.toUpperCase().replace('-',' ')}"></div><p>${esc(t)}</p></div>`).join('');
  const lw=s.langs.map(x=>`<span>${esc(x)}</span>`).join('');$('#lg').innerHTML=lw;$('#lg2').innerHTML=lw;
 }
 KA.on(render);

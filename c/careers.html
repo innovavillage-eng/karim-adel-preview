@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Careers</title>
 <meta name="claude:search" content="The careers page of an Egyptian law firm with open roles for lawyers and legal assistants and an application form with CV upload. English or German. White and navy law firm website concept with a fixed side menu.">
-<link rel="stylesheet" href="css/site.css?v=6">
+<link rel="stylesheet" href="css/site.css?v=7">
 <style>
 .fm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .fm .full{grid-column:1/-1}
@@ -48,17 +48,17 @@
 <div id="ftr"></div>
 <div class="ctag" id="ctag"></div>
 <div id="cur" aria-hidden="true"></div>
-<script src="js/site.js?v=7"></script>
+<script src="js/site.js?v=8"></script>
 <script>
 {
 const {$,$$,esc,arrow,RM}=KA;
 const hero=(bg,crumbs,title,sub)=>`<section class="ph"><div class="bg" style="background-image:url('${bg}')"></div><div class="frame" aria-hidden="true"></div><div class="wrap in"><div class="crumb">${crumbs.map(([t,h])=>h?`<a href="${h}">${esc(t)}</a>`:`<span>${esc(t)}</span>`).join('<span aria-hidden="true">/</span>')}</div><h1 class="split"${title.length>48?' style="font-size:clamp(30px,3.6vw,54px)"':''}>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:''}</div></section>`;
-const S={en:{t:"Join our team",s:"We offer a realistic perspective to becoming a partner and value a friendly and trusting office environment.",ap:"Apply",fl:"Application form",fh:"Send us your CV",name:"Name *",mail:"E-mail *",tel:"Phone",pos:"Position",subj:"Subject *",msg:"Message *",cv:"Attach your CV",ncv:"PDF or Word, maximum 2 MB.",send:"Send application",req:"Please fill in this field.",bad:"Please enter a valid email address.",big:"The file is larger than 2 MB.",ok:"Thank you. This is a design prototype, so your application was not sent anywhere."},
+const S={en:{t:"Join our team",s:"We offer a realistic prospect of becoming a partner and value a friendly and trusting office environment.",ap:"Apply",fl:"Application form",fh:"Send us your CV",name:"Name *",mail:"E-mail *",tel:"Phone",pos:"Position",subj:"Subject *",msg:"Message *",cv:"Attach your CV",ncv:"PDF or Word, maximum 2 MB.",send:"Send application",req:"Please fill in this field.",bad:"Please enter a valid email address.",big:"The file is larger than 2 MB.",ok:"Thank you. This is a design prototype, so your application was not sent anywhere."},
 de:{t:"Werden Sie Teil unseres Teams",s:"Wir bieten eine realistische Perspektive, Partner zu werden, und legen Wert auf eine freundliche und vertrauensvolle Arbeitsatmosphäre.",ap:"Bewerben",fl:"Bewerbungsformular",fh:"Senden Sie uns Ihren Lebenslauf",name:"Name *",mail:"E-Mail *",tel:"Telefon",pos:"Position",subj:"Betreff *",msg:"Nachricht *",cv:"Lebenslauf anhängen",ncv:"PDF oder Word, maximal 2 MB.",send:"Bewerbung senden",req:"Bitte füllen Sie dieses Feld aus.",bad:"Bitte geben Sie eine gültige E-Mail-Adresse ein.",big:"Die Datei ist größer als 2 MB.",ok:"Vielen Dank. Dies ist ein Design-Prototyp, Ihre Bewerbung wurde daher nicht versendet."}};
 let s;
 function render(L){
  s=S[L];const u=KA.U[L],c=KA.data.careers[L];
- $('#hero').innerHTML=hero('walk/team-room.webp',[[u.home,'index.html'],[u.att,'attorneys.html'],[u.car]],s.t,s.s);KA.split($('.split'));
+ $('#hero').innerHTML=hero('walk/library-room.webp',[[u.home,'index.html'],[u.att,'attorneys.html'],[u.car]],s.t,s.s);KA.split($('.split'));
  $('#qs').innerHTML=c.intro.map(q=>`<p>${esc(q)}</p>`).join('');
  $('#jobs').innerHTML=c.jobs.map((j,i)=>`<article class="job" data-rv="${i}"><h3>${esc(j.title)}</h3><p>${esc(j.text)}</p><a class="btn" href="#apply" data-pos="${esc(j.title)}">${esc(s.ap)}</a></article>`).join('');
  for(const k of['fl','fh'])$('#'+k).textContent=s[k];

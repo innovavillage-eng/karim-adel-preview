@@ -164,3 +164,11 @@ h1,h2,h3,blockquote{text-wrap:balance}
  .totop{position:static;margin:22px auto 0}
  .only-m{display:block}.no-m{display:none}
 }
+
+/* running text ends on one straight line, on every page */
+.lead,.prose p,.prose li,.chap p,.card p,.job p,.nc p,.slide blockquote,#nw p,#more p,.po li p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.lead,.prose p,.prose li,.chap p,.card p,.job p,.nc p,#nw p,.po li p{text-wrap:pretty}
+.slide blockquote{text-wrap:wrap}
+@media(min-width:901px){.po .l li p{text-align-last:right}}
+:lang(en){-webkit-hyphenate-limit-before:4;-webkit-hyphenate-limit-after:3;hyphenate-limit-chars:8 4 3}
+@media(max-width:760px){.slide blockquote{text-align:left}}

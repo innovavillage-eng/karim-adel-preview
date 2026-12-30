@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>News</title>
 <meta name="claude:search" content="The news page of an Egyptian law firm: legal commentary articles as large picture cards with date and summary, each opening the full article. English or German.">
-<link rel="stylesheet" href="css/site.css?v=6">
+<link rel="stylesheet" href="css/site.css?v=7">
 <style>
 .ng{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:40px 28px}
 .nc{display:block;text-decoration:none;color:var(--ink)}
@@ -27,7 +27,7 @@
 <div id="ftr"></div>
 <div class="ctag" id="ctag"></div>
 <div id="cur" aria-hidden="true"></div>
-<script src="js/site.js?v=7"></script>
+<script src="js/site.js?v=8"></script>
 <script>
 {
 const {$,$$,esc,arrow,RM}=KA;
@@ -36,7 +36,7 @@ const S={en:{t:"News",s:"Legal commentary and updates from our attorneys.",nn:"T
 const fmt=(d,L)=>new Date(d+'T12:00:00').toLocaleDateString(L==='de'?'de-DE':'en-GB',{day:'numeric',month:'long',year:'numeric'});
 function render(L){
  const s=S[L],u=KA.U[L],n=KA.data.news[L];
- $('#hero').innerHTML=hero('walk/chairman-office.webp',[[u.home,'index.html'],[u.news]],s.t,s.s);KA.split($('.split'));
+ $('#hero').innerHTML=hero('walk/library-books.webp',[[u.home,'index.html'],[u.news]],s.t,s.s);KA.split($('.split'));
  $('#ng').innerHTML=n.map((a,i)=>`<a class="nc" href="article.html#${a.slug}" data-rv="${i%3}"><div class="im"><img loading="lazy" decoding="async" src="img/news/${a.slug.slice(0,40)}.webp" alt=""></div><div class="tx"><time datetime="${a.date}">${esc(fmt(a.date,L))}</time><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p></div></a>`).join('');
  $('#nn').textContent=s.nn;
 }
